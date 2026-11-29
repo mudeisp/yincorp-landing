@@ -138,7 +138,38 @@
       "permanent": true
     }
   ],
+  "headers": [
+    {
+      "source": "/denise.didier",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive" },
+        { "key": "Referrer-Policy", "value": "no-referrer" }
+      ]
+    },
+    {
+      "source": "/curadoria-itaim/metricas",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive" },
+        { "key": "Referrer-Policy", "value": "no-referrer" }
+      ]
+    },
+    {
+      "source": "/denise-curadoria/:rest*",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive" },
+        { "key": "Referrer-Policy", "value": "no-referrer" }
+      ]
+    }
+  ],
   "rewrites": [
+    {
+      "source": "/curadoria-itaim/metricas",
+      "destination": "/denise-curadoria/metricas.html"
+    },
+    {
+      "source": "/denise.didier",
+      "destination": "/denise-curadoria/index.html"
+    },
     {
       "source": "/luanna2",
       "destination": "/luanna2/index.html"
