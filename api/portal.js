@@ -9,7 +9,7 @@ import { readInventory } from '../.portal-shared/inventory.js';
 import { publicConfig } from '../.portal-shared/public-config.js';
 import {decorate,INVESTMENT_PATH,renderLaunchComparison} from '../lib/intelligence.js';
 import {investmentPage} from '../lib/investment-page.js';
-import {createSeoHandler,createResaleReader} from '../lib/seo-catalog.js';
+import {createSeoHandler,createResaleReader,createResaleDetailReader} from '../lib/seo-catalog.js';
 import {withPrivacyFooter} from '../lib/privacy-footer.js';
 import {linkNationalEntities} from '../lib/geo-national-entities.js';
 import {createContentHandler,visible} from '../lib/seo-content/render.js';
@@ -78,7 +78,8 @@ const handler=createPortalHandler({
 });
 const seo=createSeoHandler({
   inventory:(state,options={})=>readInventory(state,{request:publicInventoryRequest,configured:()=>true,cacheable:true,nationalEligibility:true,...options}),
-  resales:createResaleReader(publicInventoryRequest)
+  resales:createResaleReader(publicInventoryRequest),
+  resaleDetail:createResaleDetailReader(publicInventoryRequest)
 });
 export default async function portal(req,res){
   const url=new URL(req.url||'/', 'https://www.yincorp.com.br');
