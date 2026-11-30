@@ -140,6 +140,32 @@
   ],
   "headers": [
     {
+      "source": "/pietro.castellani",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "no-referrer"
+        }
+      ]
+    },
+    {
+      "source": "/curadoria-santo-andre/:path*",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "no-referrer"
+        }
+      ]
+    },
+    {
       "source": "/denise.didier2",
       "headers": [
         {
@@ -206,6 +232,10 @@
     }
   ],
   "rewrites": [
+    {
+      "source": "/pietro.castellani",
+      "destination": "/curadoria-santo-andre/index.html"
+    },
     {
       "source": "/denise.didier2",
       "destination": "/curadoria-comercial-itaim/index.html"
