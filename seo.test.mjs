@@ -39,8 +39,8 @@ test('reader paginates, coalesces reads, caches and fails closed on incomplete s
 test('SSR property has canonical, unique data and schema without exposing raw supplier payload',async()=>{
   const rows=eligibleResales([row(1),row(2),row(3)]),handler=createSeoHandler({inventory:async()=>groups,resales:async()=>rows});
   const r=response();await handler({method:'GET',url:rows[0].path},r,rows[0].path);
-  assert.equal(r.statusCode,200);assert.match(r.body,/<h1>/);assert.ok(r.body.includes(`rel="canonical" href="https://www.yincorp.com.br${rows[0].path}"`));assert.ok(r.body.includes(rows[0].description));
-  const schema=JSON.parse(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/.exec(r.body)[1]);assert.ok(schema['@graph'].some(x=>x['@type']==='RealEstateListing'));assert.doesNotMatch(r.body,/usenonstop\.com|raw_data|<form/);
+  assert.equal(r.statusCode,200);assert.match(r.body,/<h1\b[^>]*>/);assert.ok(r.body.includes(`rel="canonical" href="https://www.yincorp.com.br${rows[0].path}"`));assert.ok(r.body.includes(rows[0].description));
+  const schema=JSON.parse(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/.exec(r.body)[1]);assert.ok(schema['@graph'].some(x=>x['@type']==='RealEstateListing'));assert.doesNotMatch(r.body,/usenonstop\.com|raw_data/);assert.match(r.body,/<form id="resale-lead">/);
   const p=response();await createSeoHandler({preview:true,inventory:async()=>groups,resales:async()=>rows})({method:'GET',url:rows[0].path},p,rows[0].path);assert.match(p.body,/noindex,follow/);assert.doesNotMatch(p.body,/googletagmanager/);
 });
 test('pagination, redirects, errors and HEAD preserve correct HTTP and indexing semantics',async()=>{
@@ -68,4 +68,21 @@ test('coverage monitor distinguishes technical eligibility from Google indexing'
     return new Response('<title>São Paulo</title><link rel="canonical" href="https://www.yincorp.com.br/sp"><h1>São Paulo</h1>');
   }});assert.equal(report.sitemapUrlCount,1);assert.equal(report.failures.length,0);assert.equal(report.googleIndexState.indexed,null);
   const failed=await auditSeo({request:async()=>new Response('offline',{status:503})});assert.equal(failed.failures.length,1);assert.equal(failed.sitemapUrlCount,0);
+});
+
+test('individual template presents separate prices and preserves campaign redirects',async()=>{
+  const [record]=eligibleResales([row(1,{title:'Apartamento para venda e locação em Pinheiros'})]);
+  const photo='https://images.usenonstop.com.br/property-images/fixture/images/photo.jpeg';
+  const handler=createSeoHandler({preview:true,resales:async()=>[record],resaleDetail:async id=>{
+    assert.equal(id,record.id);
+    return {media:[photo,'javascript:alert(1)'],long_stay:7200,suites:1};
+  }});
+  const q='?gclid=fixture&utm_campaign=fixture';
+  const r=response();await handler({method:'GET',url:record.path+q},r,record.path);
+  assert.equal(r.statusCode,200);assert.match(r.body,/<dt>Venda<\/dt>/);assert.match(r.body,/<dt>Locação<\/dt><dd>R\$\s*7\.200 \/ mês/);
+  assert.ok(r.body.includes(photo));assert.doesNotMatch(r.body,/javascript:alert/);
+  assert.match(r.body,/resale-whatsapp-preview/);
+  const alias=record.path.replace(/\/imovel\/.*--/,'/imovel/alias--');
+  const redirected=response();await handler({method:'GET',url:alias+q},redirected,alias);
+  assert.equal(redirected.statusCode,308);assert.equal(redirected.headers.Location,record.path+q);
 });
