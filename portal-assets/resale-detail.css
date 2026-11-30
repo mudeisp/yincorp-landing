@@ -50,3 +50,20 @@
   transform: none;
   will-change: auto;
 }
+
+/* Editorial recommendations: native links, photo-first cards, mobile scroll. */
+.resale-related-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px; }
+.resale-related-card { min-width:0; border:1px solid #d8d0c2; background:#fffdf8; color:#302c25; }
+.resale-related-link { display:flex; flex-direction:column; height:100%; color:inherit; text-decoration:none; }
+.resale-related-link img { display:block; width:100%; height:auto; aspect-ratio:4/3; object-fit:cover; }
+.resale-related-copy { display:flex; flex:1; flex-direction:column; gap:9px; padding:18px; }
+.resale-related-copy p { margin:0; font-size:.875rem; line-height:1.4; }
+.resale-related-copy .resale-related-location { font-size:.72rem; text-transform:uppercase; letter-spacing:.08em; }
+.resale-related-copy h3 { font:clamp(23px,2.4vw,30px)/1.12 var(--serif,Georgia,serif); margin:0; overflow-wrap:anywhere; }
+.resale-related-copy .resale-related-price { font:1.35rem/1.2 var(--serif,Georgia,serif); }
+.resale-related-cta { display:flex; align-items:center; min-height:44px; margin-top:auto; border-top:1px solid #d8d0c2; font-size:.875rem; }
+.resale-related-link:focus-visible { outline:2px solid currentColor; outline-offset:-3px; }
+@media(max-width:760px) {
+ .resale-related-grid { grid-template-columns:none; grid-auto-flow:column; grid-auto-columns:min(82%,300px); overflow-x:auto; scroll-snap-type:x mandatory; gap:14px; padding-bottom:12px; }
+ .resale-related-card { scroll-snap-align:start; }
+}
