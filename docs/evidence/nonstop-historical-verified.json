@@ -1,0 +1,353 @@
+{
+  "version": 1,
+  "mode": "dry-run",
+  "checkedAt": "2026-11-30",
+  "evidence": {
+    "provider": "NonStop",
+    "detailRun": "dpl_8Edgi3LoKC1Zj6iBHPthHKq94aMb",
+    "availabilityRun": "dpl_AoiXM8inNNkJoUbjBcujqhbas1yr"
+  },
+  "properties": [
+    {
+      "uuid": "0470a151-7590-4644-83f8-e62f5c40a73e",
+      "externalId": "nonstop:647dd6a7f09f01b84b1571df",
+      "canonicalCandidate": "/sp/sao-paulo/imovel/apartamento-para-venda-em-morumbi-com-4-quartos-sendo-3-suites-226-3m--0470a151-7590-4644-83f8-e62f5c40a73e",
+      "sourceRevision": "2026-11-17T12:19:52.519Z",
+      "commercialStatus": "SEM_OBSERVACOES",
+      "sale": true,
+      "rent": false,
+      "descriptionChars": 2262,
+      "indexApproved": false
+    },
+    {
+      "uuid": "11daf94c-4692-4c3f-962b-3a33ee755227",
+      "externalId": "nonstop:6a5fb3242d8e2e95028f02a2",
+      "canonicalCandidate": "/sp/porto-feliz/imovel/apartamento-para-venda-em-porto-feliz-com-3-quartos-sendo-1-suite-120m--11daf94c-4692-4c3f-962b-3a33ee755227",
+      "sourceRevision": "2026-10-27T15:24:53.547Z",
+      "commercialStatus": "SEM_OBSERVACOES",
+      "sale": true,
+      "rent": false,
+      "descriptionChars": 1437,
+      "indexApproved": false
+    },
+    {
+      "uuid": "15c8e1c8-8485-436d-a750-807c8a1d06a1",
+      "externalId": "nonstop:6a95b6639edc4c9737f934a1",
+      "canonicalCandidate": "/sp/sao-paulo/imovel/apartamento-para-venda-e-locacao-em-chacara-belenzinho-com-3-quartos-sendo-1-suite-51m--15c8e1c8-8485-436d-a750-807c8a1d06a1",
+      "sourceRevision": "2026-10-22T16:52:04.059Z",
+      "commercialStatus": "SEM_OBSERVACOES",
+      "sale": true,
+      "rent": true,
+      "descriptionChars": 584,
+      "indexApproved": false
+    },
+    {
+      "uuid": "18fcbe31-f2f1-46e8-90f1-5082cc526fc1",
+      "externalId": "nonstop:6a43c86ba3886a8c630a0375",
+      "canonicalCandidate": "/sp/sao-paulo/imovel/apartamento-para-venda-e-locacao-em-vila-cruzeiro-com-3-quartos-sendo-3-suites-209-54m--18fcbe31-f2f1-46e8-90f1-5082cc526fc1",
+      "sourceRevision": "2026-11-17T18:07:28.876Z",
+      "commercialStatus": "SEM_OBSERVACOES",
+      "sale": true,
+      "rent": true,
+      "descriptionChars": 1808,
+      "indexApproved": false
+    },
+    {
+      "uuid": "1988a035-e25a-4f1c-9ba0-c0bef71db34c",
+      "externalId": "nonstop:6a875c4d088ea3283ca03622",
+      "canonicalCandidate": "/sp/sao-paulo/imovel/apartamento-para-venda-em-planalto-paulista-com-2-quartos-sendo-2-suites-106m--1988a035-e25a-4f1c-9ba0-c0bef71db34c",
+      "sourceRevision": "2026-11-25T20:55:02.720Z",
+      "commercialStatus": "SEM_OBSERVACOES",
+      "sale": true,
+      "rent": false,
+      "descriptionChars": 2019,
+      "indexApproved": false
+    },
+    {
+      "uuid": "2693aba5-1807-4310-a9ff-adfdfab44246",
+      "externalId": "nonstop:69c59f0419dac0403125c4f3",
+      "canonicalCandidate": "/sp/sao-paulo/imovel/apartamento-para-venda-em-vila-pirituba-com-2-quartos-39m--2693aba5-1807-4310-a9ff-adfdfab44246",
+      "sourceRevision": "2026-11-16T12:17:26.797Z",
+      "commercialStatus": "SEM_OBSERVACOES",
+      "sale": true,
+      "rent": false,
+      "descriptionChars": 2807,
+      "indexApproved": false
+    },
+    {
+      "uuid": "2a427316-c91e-40fc-84d9-15ff4e06eebf",
+      "externalId": "nonstop:6a6a4fdbeeb1e7b3f8b94156",
+      "canonicalCandidate": "/sp/sao-paulo/imovel/apartamento-para-venda-em-jacana-com-3-quartos-75m--2a427316-c91e-40fc-84d9-15ff4e06eebf",
+      "sourceRevision": "2026-11-25T15:19:53.227Z",
+      "commercialStatus": "SEM_OBSERVACOES",
+      "sale": true,
+      "rent": false,
+      "descriptionChars": 1340,
+      "indexApproved": false
+    },
+    {
+      "uuid": "33f8493e-9b48-43b3-8ba3-f53fd377adf4",
+      "externalId": "nonstop:6a7cd577c6e48d5ddf7969ef",
+      "canonicalCandidate": "/sp/sao-caetano-do-sul/imovel/apartamento-para-venda-em-ceramica-com-2-quartos-sendo-1-suite-68m--33f8493e-9b48-43b3-8ba3-f53fd377adf4",
+      "sourceRevision": "2026-10-30T00:25:37.870Z",
+      "commercialStatus": "SEM_OBSERVACOES",
+      "sale": true,
+      "rent": false,
+      "descriptionChars": 2932,
+      "indexApproved": false
+    },
+    {
+      "uuid": "3470245b-eab2-4e00-894e-4565b4aa4b08",
+      "externalId": "nonstop:6a26cdbd690b36f8d856071f",
+      "canonicalCandidate": "/sp/sao-paulo/imovel/apartamento-para-venda-em-butanta-com-3-quartos-sendo-1-suite-108m--3470245b-eab2-4e00-894e-4565b4aa4b08",
+      "sourceRevision": "2026-11-11T12:29:56.467Z",
+      "commercialStatus": "SEM_OBSERVACOES",
+      "sale": true,
+      "rent": false,
+      "descriptionChars": 1235,
+      "indexApproved": false
+    },
+    {
+      "uuid": "3873a849-01c2-40b4-82be-99634ad8befc",
+      "externalId": "nonstop:6a848ca2798e37af43bb53f6",
+      "canonicalCandidate": "/sp/sao-paulo/imovel/apartamento-para-venda-em-vila-clementino-com-4-quartos-sendo-3-suites-165m--3873a849-01c2-40b4-82be-99634ad8befc",
+      "sourceRevision": "2026-10-07T18:10:53.160Z",
+      "commercialStatus": "SEM_OBSERVACOES",
+      "sale": true,
+      "rent": false,
+      "descriptionChars": 2771,
+      "indexApproved": false
+    },
+    {
+      "uuid": "4173c66b-23a9-48d7-8ebe-3e6e7c6f26b2",
+      "externalId": "nonstop:67df669292881a49dcb21687",
+      "canonicalCandidate": "/sp/mongagua/imovel/apartamento-para-venda-em-balneario-regina-maria-com-1-quarto-52m--4173c66b-23a9-48d7-8ebe-3e6e7c6f26b2",
+      "sourceRevision": "2026-10-14T01:42:25.956Z",
+      "commercialStatus": "SEM_OBSERVACOES",
+      "sale": true,
+      "rent": false,
+      "descriptionChars": 1519,
+      "indexApproved": false
+    },
+    {
+      "uuid": "661d54e0-5b10-4b47-a698-c3062e22f5aa",
+      "externalId": "nonstop:6a568b5790942309e0ca55f3",
+      "canonicalCandidate": "/sp/sao-paulo/imovel/apartamento-para-venda-em-jardim-sao-paulo-zona-norte-com-2-quartos-sendo-1-suite-55m--661d54e0-5b10-4b47-a698-c3062e22f5aa",
+      "sourceRevision": "2026-10-30T11:32:12.184Z",
+      "commercialStatus": "SEM_OBSERVACOES",
+      "sale": true,
+      "rent": false,
+      "descriptionChars": 2209,
+      "indexApproved": false
+    },
+    {
+      "uuid": "6663c006-8c1c-45d5-b2c3-0e90ecc6c446",
+      "externalId": "nonstop:6aaaf3d591d588e5830d1d74",
+      "canonicalCandidate": "/sp/sao-paulo/imovel/apartamento-para-venda-em-campo-belo-com-1-quarto-27m--6663c006-8c1c-45d5-b2c3-0e90ecc6c446",
+      "sourceRevision": "2026-11-26T19:54:48.826Z",
+      "commercialStatus": "SEM_OBSERVACOES",
+      "sale": true,
+      "rent": false,
+      "descriptionChars": 1770,
+      "indexApproved": false
+    },
+    {
+      "uuid": "837ff965-ccaf-4c55-88b0-7389ebb2d7b4",
+      "externalId": "nonstop:6a4d5d9d5745ebe5d55d373a",
+      "canonicalCandidate": "/sp/sao-paulo/imovel/apartamento-para-venda-em-mirandopolis-com-2-quartos-73m--837ff965-ccaf-4c55-88b0-7389ebb2d7b4",
+      "sourceRevision": "2026-11-30T14:47:50.954Z",
+      "commercialStatus": "SEM_OBSERVACOES",
+      "sale": true,
+      "rent": false,
+      "descriptionChars": 1117,
+      "indexApproved": false
+    },
+    {
+      "uuid": "998950d4-786c-4300-b829-2a86ecb0c21d",
+      "externalId": "nonstop:6897ed0f7846e09d29984260",
+      "canonicalCandidate": "/sp/sao-paulo/imovel/apartamento-para-venda-em-city-america-com-3-quartos-sendo-3-suites-152-59m--998950d4-786c-4300-b829-2a86ecb0c21d",
+      "sourceRevision": "2026-11-22T17:23:28.082Z",
+      "commercialStatus": "SEM_OBSERVACOES",
+      "sale": true,
+      "rent": false,
+      "descriptionChars": 3074,
+      "indexApproved": false
+    },
+    {
+      "uuid": "9990a3b1-14b8-4713-856c-08d2386a0f71",
+      "externalId": "nonstop:69c547f3699991543067634a",
+      "canonicalCandidate": "/sp/sao-paulo/imovel/apartamento-para-venda-em-vila-andrade-com-4-quartos-213m--9990a3b1-14b8-4713-856c-08d2386a0f71",
+      "sourceRevision": "2026-10-17T00:15:59.219Z",
+      "commercialStatus": "SEM_OBSERVACOES",
+      "sale": true,
+      "rent": false,
+      "descriptionChars": 2140,
+      "indexApproved": false
+    },
+    {
+      "uuid": "9d9384f9-9f2f-4bb1-b80c-66b8cbe32e9d",
+      "externalId": "nonstop:6a972b4dc99fc469da784381",
+      "canonicalCandidate": "/sp/sao-paulo/imovel/apartamento-para-venda-em-vila-paulista-com-2-quartos-79m--9d9384f9-9f2f-4bb1-b80c-66b8cbe32e9d",
+      "sourceRevision": "2026-10-19T19:09:28.564Z",
+      "commercialStatus": "SEM_OBSERVACOES",
+      "sale": true,
+      "rent": false,
+      "descriptionChars": 2435,
+      "indexApproved": false
+    },
+    {
+      "uuid": "a0015d57-1d5c-4e73-a148-c59b08ca3fcb",
+      "externalId": "nonstop:6a79e6bbbbd481e62669beff",
+      "canonicalCandidate": "/sp/santo-andre/imovel/apartamento-para-venda-em-campestre-com-3-quartos-sendo-2-suites-90m--a0015d57-1d5c-4e73-a148-c59b08ca3fcb",
+      "sourceRevision": "2026-11-18T18:35:02.598Z",
+      "commercialStatus": "SEM_OBSERVACOES",
+      "sale": true,
+      "rent": false,
+      "descriptionChars": 2711,
+      "indexApproved": false
+    },
+    {
+      "uuid": "acfbeb96-4c74-477b-97c5-e557ba440a98",
+      "externalId": "nonstop:6a62292c16aff742efbd57fc",
+      "canonicalCandidate": "/sp/sao-paulo/imovel/apartamento-para-venda-em-brooklin-com-4-quartos-sendo-2-suites-175m--acfbeb96-4c74-477b-97c5-e557ba440a98",
+      "sourceRevision": "2026-11-03T20:21:42.261Z",
+      "commercialStatus": "SEM_OBSERVACOES",
+      "sale": true,
+      "rent": false,
+      "descriptionChars": 2493,
+      "indexApproved": false
+    },
+    {
+      "uuid": "bbe79829-3fc0-4be7-b5da-8fa2a9b67c49",
+      "externalId": "nonstop:6a453f6c228c1fef54b7c789",
+      "canonicalCandidate": "/sp/sao-paulo/imovel/apartamento-para-venda-em-alto-da-boa-vista-com-3-quartos-sendo-3-suites-171m--bbe79829-3fc0-4be7-b5da-8fa2a9b67c49",
+      "sourceRevision": "2026-10-05T12:35:53.418Z",
+      "commercialStatus": "SEM_OBSERVACOES",
+      "sale": true,
+      "rent": false,
+      "descriptionChars": 2495,
+      "indexApproved": false
+    },
+    {
+      "uuid": "c0a337ec-30c9-4ae8-8dd9-8986370c00a5",
+      "externalId": "nonstop:6a962cd0cd4e704dd66f5053",
+      "canonicalCandidate": "/sp/sao-paulo/imovel/apartamento-para-venda-em-piqueri-com-2-quartos-32m--c0a337ec-30c9-4ae8-8dd9-8986370c00a5",
+      "sourceRevision": "2026-11-16T18:58:45.092Z",
+      "commercialStatus": "SEM_OBSERVACOES",
+      "sale": true,
+      "rent": false,
+      "descriptionChars": 2443,
+      "indexApproved": false
+    },
+    {
+      "uuid": "c3d4dd57-c33e-44ca-a389-bef3f68e2481",
+      "externalId": "nonstop:6ac028cfbe5974a40a68cd0f",
+      "canonicalCandidate": "/sp/sao-paulo/imovel/apartamento-para-venda-em-vila-mascote-com-3-quartos-84m--c3d4dd57-c33e-44ca-a389-bef3f68e2481",
+      "sourceRevision": "2026-11-05T23:41:47.827Z",
+      "commercialStatus": "SEM_OBSERVACOES",
+      "sale": true,
+      "rent": false,
+      "descriptionChars": 1421,
+      "indexApproved": false
+    },
+    {
+      "uuid": "c8f11027-c3fa-49c5-93fc-a3622167251e",
+      "externalId": "nonstop:69f16014f69477d25e9b7300",
+      "canonicalCandidate": "/sp/sao-paulo/imovel/apartamento-para-venda-em-brooklin-com-3-quartos-sendo-3-suites-213m--c8f11027-c3fa-49c5-93fc-a3622167251e",
+      "sourceRevision": "2026-10-16T16:55:06.316Z",
+      "commercialStatus": "SEM_OBSERVACOES",
+      "sale": true,
+      "rent": false,
+      "descriptionChars": 1272,
+      "indexApproved": false
+    },
+    {
+      "uuid": "c9fdb2fb-33fa-4804-883e-c1eae43b9aa8",
+      "externalId": "nonstop:6a5faa9f19789275f52275ef",
+      "canonicalCandidate": "/sp/sao-paulo/imovel/apartamento-para-venda-em-itaim-bibi-com-1-quarto-29m--c9fdb2fb-33fa-4804-883e-c1eae43b9aa8",
+      "sourceRevision": "2026-11-18T18:51:32.758Z",
+      "commercialStatus": "SEM_OBSERVACOES",
+      "sale": true,
+      "rent": false,
+      "descriptionChars": 2729,
+      "indexApproved": false
+    },
+    {
+      "uuid": "cc502638-658f-47ce-9168-483e8a86f219",
+      "externalId": "nonstop:6a9069f9d22401db235eba66",
+      "canonicalCandidate": "/sp/sao-paulo/imovel/apartamento-para-venda-em-indianopolis-com-3-quartos-sendo-2-suites-157m--cc502638-658f-47ce-9168-483e8a86f219",
+      "sourceRevision": "2026-10-15T17:20:55.883Z",
+      "commercialStatus": "SEM_OBSERVACOES",
+      "sale": true,
+      "rent": false,
+      "descriptionChars": 2317,
+      "indexApproved": false
+    },
+    {
+      "uuid": "d03e1c50-5193-413a-9f8e-f659599b8e82",
+      "externalId": "nonstop:6a78d00a9b1428453aed3a88",
+      "canonicalCandidate": "/sp/sao-paulo/imovel/apartamento-para-venda-em-vila-tolstoi-com-1-quarto-sendo-1-suite-35m--d03e1c50-5193-413a-9f8e-f659599b8e82",
+      "sourceRevision": "2026-11-16T14:15:26.729Z",
+      "commercialStatus": "SEM_OBSERVACOES",
+      "sale": true,
+      "rent": false,
+      "descriptionChars": 930,
+      "indexApproved": false
+    },
+    {
+      "uuid": "d4b41e23-1e3a-4959-84d9-69982db5f52b",
+      "externalId": "nonstop:67d87ad7a8884420e4de8323",
+      "canonicalCandidate": "/sp/sao-paulo/imovel/apartamento-para-venda-em-vila-olimpia-com-1-quarto-sendo-1-suite-45m--d4b41e23-1e3a-4959-84d9-69982db5f52b",
+      "sourceRevision": "2026-10-30T19:44:26.611Z",
+      "commercialStatus": "SEM_OBSERVACOES",
+      "sale": true,
+      "rent": false,
+      "descriptionChars": 2097,
+      "indexApproved": false
+    },
+    {
+      "uuid": "dc9faded-d2ae-4a56-b8ab-c9e38e45a6f9",
+      "externalId": "nonstop:6a5e98e9d4f9cf835f2278f8",
+      "canonicalCandidate": "/sp/sao-paulo/imovel/apartamento-para-venda-em-vila-firmiano-pinto-com-3-quartos-sendo-1-suite-91m--dc9faded-d2ae-4a56-b8ab-c9e38e45a6f9",
+      "sourceRevision": "2026-10-05T16:28:50.747Z",
+      "commercialStatus": "SEM_OBSERVACOES",
+      "sale": true,
+      "rent": false,
+      "descriptionChars": 2560,
+      "indexApproved": false
+    },
+    {
+      "uuid": "e0cef461-02df-4fb1-94f4-0099c7156c8d",
+      "externalId": "nonstop:69b303fa6774d09fe634847a",
+      "canonicalCandidate": "/sp/sao-paulo/imovel/apartamento-para-venda-em-vila-madalena-com-4-quartos-sendo-4-suites-224m--e0cef461-02df-4fb1-94f4-0099c7156c8d",
+      "sourceRevision": "2026-11-25T11:55:55.000Z",
+      "commercialStatus": "SEM_OBSERVACOES",
+      "sale": true,
+      "rent": false,
+      "descriptionChars": 1206,
+      "indexApproved": false
+    },
+    {
+      "uuid": "e4fa65ad-5dbc-4b5e-b3c2-2bcb32a404de",
+      "externalId": "nonstop:6a7250f6c655cfd2e6956233",
+      "canonicalCandidate": "/sp/sao-paulo/imovel/apartamento-para-venda-em-vila-andrade-com-2-quartos-sendo-1-suite-55m--e4fa65ad-5dbc-4b5e-b3c2-2bcb32a404de",
+      "sourceRevision": "2026-10-16T10:57:01.378Z",
+      "commercialStatus": "SEM_OBSERVACOES",
+      "sale": true,
+      "rent": false,
+      "descriptionChars": 2473,
+      "indexApproved": false
+    },
+    {
+      "uuid": "fc3cf596-b6f0-4e48-879b-0572b0862e09",
+      "externalId": "nonstop:6a4a7d6c7444b05b909bb1e2",
+      "canonicalCandidate": "/sp/sao-paulo/imovel/apartamento-para-venda-em-vila-olimpia-com-2-quartos-38m--fc3cf596-b6f0-4e48-879b-0572b0862e09",
+      "sourceRevision": "2026-10-21T14:33:18.693Z",
+      "commercialStatus": "SEM_OBSERVACOES",
+      "sale": true,
+      "rent": false,
+      "descriptionChars": 1407,
+      "indexApproved": false
+    }
+  ]
+}
