@@ -67,3 +67,20 @@
  .resale-related-grid { grid-template-columns:none; grid-auto-flow:column; grid-auto-columns:min(82%,300px); overflow-x:auto; scroll-snap-type:x mandatory; gap:14px; padding-bottom:12px; }
  .resale-related-card { scroll-snap-align:start; }
 }
+
+.resale-media-frame [hidden] { display: none !important; }
+.resale-media-unavailable:not([hidden]) {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  padding: 18px;
+  margin: 0;
+  text-align: center;
+  color: var(--ink, #302c25);
+  background: var(--ivory, #f4eee4);
+  border: 1px solid #d8d0c2;
+  font-size: .875rem;
+}
+@media (max-width: 760px) {
+  .resale-hero .resale-media-unavailable:not([hidden]) { aspect-ratio: 1.7; }
+}

@@ -1,6 +1,15 @@
 import '/assets/js/whatsapp-contact.js';
 import { submitInterest } from '/assets/js/portal-contact.js';
 
+for (const image of document.querySelectorAll('img[data-resale-media]')) {
+  const showFallback = () => {
+    (image.closest('button') || image).hidden = true;
+    image.closest('.resale-media-frame').querySelector('.resale-media-unavailable').hidden = false;
+  };
+  image.addEventListener('error', showFallback, { once: true });
+  if (image.complete && image.naturalWidth === 0) showFallback();
+}
+
 const { resale, preview } = JSON.parse(document.getElementById('portal-data').textContent);
 const dialog = document.getElementById('contact-dialog');
 const whatsappPreview = document.getElementById('resale-whatsapp-preview');
