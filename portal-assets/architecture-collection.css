@@ -57,3 +57,22 @@
 @media(min-width:800px){.ac-cover{grid-template-columns: minmax(0,.85fr) minmax(0,1.35fr)}.ac-cover--monument{grid-template-columns:1fr}.ac-cover--monument .ac-cover-media{aspect-ratio:2.05}.ac-essay-grid{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}.ac-essay:nth-child(even) .ac-media{grid-column:1;grid-row:1}.ac-payment ol{grid-template-columns:repeat(3,1fr);gap:20px}}
 @media(min-width:800px) and (prefers-reduced-motion:no-preference){.ac-cover-media img{animation:ac-arrive 1.25s cubic-bezier(.2,.6,.25,1) both}@keyframes ac-arrive{from{clip-path:inset(5% 0 5% 0)}to{clip-path:inset(0)}}.ac-media.ac-seen{animation:ac-arrive .85s ease-out both}}
 @media(prefers-reduced-motion:reduce){.ac-cover-media img{transform:none}}
+
+/* The opening pairs a full-height photograph with the title on wide screens. */
+.ac-cover--monument{margin-top:16px;align-items:start}
+.ac-cover--monument .ac-title{max-width:8ch}
+.ac-cover--monument .ac-cover-media{aspect-ratio:1.18}
+.ac-cover--monument .ac-cover-media img{object-position:50% 48%}
+.ac-cover--monument .ac-medallion{font-size:clamp(2rem,4vw,3.4rem)}
+@media(min-width:800px){
+ .ac-cover--monument{grid-template-columns:minmax(0,.76fr) minmax(0,1.24fr);align-items:center}
+ .ac-cover--monument .ac-title{font-size:clamp(4.1rem,7vw,8rem)}
+ .ac-cover--monument .ac-cover-media{aspect-ratio:1.12}
+}
+@media(max-width:799px){
+ .ac-cover--monument>div{display:contents}
+ .ac-cover--monument{gap:.55rem}
+ .ac-cover--monument p,.ac-cover--monument .ac-title{margin:0}
+ .ac-cover--monument .ac-medallion{display:none}
+ .ac-cover--monument figure{grid-row:4;margin-block:.45rem}
+}
