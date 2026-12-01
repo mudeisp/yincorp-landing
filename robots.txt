@@ -5,3 +5,4 @@ Disallow: /api/
 Sitemap: https://www.yincorp.com.br/sitemap.xml
 Sitemap: https://www.yincorp.com.br/sitemap-portal.xml
 Sitemap: https://www.yincorp.com.br/investimentos-sp-moema/sitemap.xml
+Sitemap: https://www.yincorp.com.br/lux-590-itaim/sitemap.xml
