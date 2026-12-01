@@ -232,6 +232,10 @@
     }
   ],
   "rewrites": [
+    {"source":"/lux-590-itaim/","destination":"/lux-590-itaim/index.html"},
+    {"source":"/lux-590-itaim/pablo-slemenson/","destination":"/lux-590-itaim/pablo-slemenson/index.html"},
+    {"source":"/lux-590-itaim/planta-266-m2/","destination":"/lux-590-itaim/planta-266-m2/index.html"},
+    {"source":"/lux-590-itaim/areas-comuns/","destination":"/lux-590-itaim/areas-comuns/index.html"},
     {
       "source": "/pietro.castellani",
       "destination": "/curadoria-santo-andre/index.html"
