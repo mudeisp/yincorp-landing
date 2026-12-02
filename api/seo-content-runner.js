@@ -57,4 +57,8 @@ export function createRunner({env=process.env,connect=ledgerPool,run=runProducti
     finally{if(pool)await pool.end();}
   };
 }
-export default createRunner();
+
+export default function handler(_req, res) {
+  res.setHeader("Cache-Control", "no-store");
+  return res.status(410).json({ error: "service_retired" });
+}

@@ -481,11 +481,5 @@
     "api/seo-content-runner.js": {
       "maxDuration": 300
     }
-  },
-  "crons": [
-    {
-      "path": "/api/seo-content-runner",
-      "schedule": "0 12 * * *"
-    }
-  ]
+  }
 }
