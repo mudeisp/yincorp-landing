@@ -179,6 +179,19 @@
       ]
     },
     {
+      "source": "/luiza.monteiro2",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "no-referrer"
+        }
+      ]
+    },
+    {
       "source": "/curadoria-comercial-itaim/:rest*",
       "headers": [
         {
@@ -193,6 +206,19 @@
     },
     {
       "source": "/denise.didier",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "no-referrer"
+        }
+      ]
+    },
+    {
+      "source": "/luiza.monteiro",
       "headers": [
         {
           "key": "X-Robots-Tag",
@@ -245,12 +271,20 @@
       "destination": "/curadoria-comercial-itaim/index.html"
     },
     {
+      "source": "/luiza.monteiro2",
+      "destination": "/luiza-curadoria/lancados.html"
+    },
+    {
       "source": "/curadoria-itaim/metricas",
       "destination": "/denise-curadoria/metricas.html"
     },
     {
       "source": "/denise.didier",
       "destination": "/denise-curadoria/index.html"
+    },
+    {
+      "source": "/luiza.monteiro",
+      "destination": "/luiza-curadoria/index.html"
     },
     {
       "source": "/luanna2",
