@@ -3,6 +3,11 @@
   "outputDirectory": ".",
   "redirects": [
     {
+      "source": "/luiza.monteiro3",
+      "destination": "https://luiza-monteiro-3.regalanchor2.chatgpt.site/",
+      "permanent": false
+    },
+    {
       "source": "/mayra.castor",
       "destination": "https://mayra-castor.regalanchor2.chatgpt.site",
       "permanent": false
