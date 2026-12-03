@@ -13,6 +13,7 @@ import {createSeoHandler,createResaleReader} from '../lib/seo-catalog.js';
 import {withPrivacyFooter} from '../lib/privacy-footer.js';
 import {linkNationalEntities} from '../lib/geo-national-entities.js';
 import { publishedArticles, servePublishedEditorial } from '../lib/seo-content/published-snapshot.js';
+import {enhanceItaimResidential} from '../lib/itaim-residential.js';
 
 const MANDARIM_PATH='/sp/sao-paulo/empreendimento/mandarim-the-legend--orulo-46939';
 function enrichMandarim(body){
@@ -99,6 +100,7 @@ export default async function portal(req,res){
     }
     if(res.statusCode===200&&typeof body==='string'){
       body=rewriteLaunchLinks(body);
+      body=enhanceItaimResidential(body,path,url.searchParams);
       if(path==='/sitemap.xml'&&body.includes('</sitemapindex>')){
         body=body.replace('</sitemapindex>','<sitemap><loc>https://www.yincorp.com.br'+architectureSitemap+'</loc></sitemap></sitemapindex>');
       }
