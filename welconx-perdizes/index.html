@@ -238,6 +238,7 @@ footer{padding:40px 0 90px;text-align:center;color:var(--muted);font-size:11px}
   .section{padding:54px 0}
 }
 </style>
+<script src="/public/lp-lead-conversion.js"></script>
 </head>
 
 <body>
@@ -897,7 +898,7 @@ let formStarted=false;
   });
 });
 
-leadForm.addEventListener("submit",async e=>{
+leadForm.addEventListener("submit",YincorpLeadConversion.guard(async e=>{
   e.preventDefault();
 
   const nome=leadName.value.trim();
@@ -955,11 +956,7 @@ leadForm.addEventListener("submit",async e=>{
   };
 
   try{
-    const response=await fetch("https://app.yincorp.com.br/api/lead",{
-      method:"POST",
-      headers:{"Content-Type":"application/json"},
-      body:JSON.stringify(payload)
-    });
+    const response=await YincorpLeadConversion.request(leadForm,payload,"https://app.yincorp.com.br/api/lead");
 
     const data=await response.json().catch(()=>({}));
 
@@ -979,7 +976,7 @@ leadForm.addEventListener("submit",async e=>{
     }catch(e){}
 
     if(typeof gtag==="function"){
-      gtag("event","conversion",{send_to:"AW-18371236623/Icu-CMS18_ccEI-mi7hE"});
+      YincorpLeadConversion.track(data);
       gtag("event","generate_lead",{value:PROJECT.price,currency:"BRL"});
     }
 
@@ -1005,7 +1002,7 @@ leadForm.addEventListener("submit",async e=>{
     leadSubmit.disabled=false;
     leadSubmit.textContent="TENTAR NOVAMENTE";
   }
-});
+}));
 
 window.testYincorpTelemetry=function(){
   behaviorEvent("telemetry_test",{manual_test:true,timestamp:Date.now()});

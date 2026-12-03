@@ -477,7 +477,8 @@
       .sticky-cta{left:10px;right:10px;bottom:10px;width:calc(100% - 20px)}
     }
   </style>
-<link rel="stylesheet" href="/portal-assets/travertino-global.css?v=20261117"></head>
+<link rel="stylesheet" href="/portal-assets/travertino-global.css?v=20261117"><script src="/public/lp-lead-conversion.js"></script>
+</head>
 
 <body class="yi-travertino-page">
   <header class="topbar">
@@ -785,7 +786,7 @@
       if(e.target === leadModal) closeLeadModal();
     });
 
-    function fireConfirmedConversions(){
+    function fireConfirmedConversions(data){
       try{
         if(typeof gtag === "function"){
           gtag("event","generate_lead",{
@@ -794,9 +795,7 @@
             neighborhood:PROPERTY_NEIGHBORHOOD
           });
 
-          gtag("event","conversion",{
-            "send_to":"AW-18371236623/Icu-CMS18_ccEI-mi7hE"
-          });
+          YincorpLeadConversion.track(data);
         }
       }catch(e){}
 
@@ -811,7 +810,7 @@
       }catch(e){}
     }
 
-    $("leadForm").addEventListener("submit", async (event)=>{
+    $("leadForm").addEventListener("submit", YincorpLeadConversion.guard(async (event)=>{
       event.preventDefault();
       formStatus.textContent = "";
       submitLead.disabled = true;
@@ -841,11 +840,7 @@
       };
 
       try{
-        const response = await fetch(LEAD_API,{
-          method:"POST",
-          headers:{"Content-Type":"application/json"},
-          body:JSON.stringify(payload)
-        });
+        const response = await YincorpLeadConversion.request($("leadForm"),payload,LEAD_API);
 
         let data = {};
         try{ data = await response.json(); }catch(e){}
@@ -864,7 +859,7 @@
           localStorage.setItem("yincorp_contact_email", email);
         }catch(e){}
 
-        fireConfirmedConversions();
+        fireConfirmedConversions(data);
 
         formStatus.textContent = "Dados confirmados. Abrindo o WhatsApp...";
         submitLead.textContent = "ABRINDO WHATSAPP...";
@@ -889,7 +884,7 @@
         submitLead.disabled = false;
         submitLead.textContent = "CONTINUAR ATENDIMENTO";
       }
-    });
+    }));
 
     document.querySelectorAll(".gallery figure").forEach(item=>{
       item.addEventListener("click",()=>{
