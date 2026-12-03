@@ -14,6 +14,7 @@ import {withPrivacyFooter} from '../lib/privacy-footer.js';
 import {linkNationalEntities} from '../lib/geo-national-entities.js';
 import { publishedArticles, servePublishedEditorial } from '../lib/seo-content/published-snapshot.js';
 import {enhanceItaimResidential} from '../lib/itaim-residential.js';
+import {catalogFreshnessPilotPath,freshnessDetailLookup} from '../lib/catalog-freshness.js';
 
 const MANDARIM_PATH='/sp/sao-paulo/empreendimento/mandarim-the-legend--orulo-46939';
 function enrichMandarim(body){
@@ -66,11 +67,13 @@ async function publicInventoryRequest(path,options={}) {
   return result;
 }
 const launchHandler=createLaunchHandler({request:publicInventoryRequest,renderComparison:project=>renderLaunchComparison(project,{read:opts=>readInventory(opts.state,{...opts,request:publicInventoryRequest,configured:()=>true,cacheable:true,nationalEligibility:true})})});
-const handler=createPortalHandler({
+const createCatalogHandler=request=>createPortalHandler({
   nationalEligibility:true,
   canonicalOrigin:'https://www.yincorp.com.br',
-  inventory:(state,options={})=>readInventory(state,{request:publicInventoryRequest,configured:()=>true,cacheable:true,nationalEligibility:true,...options})
+  inventory:(state,options={})=>readInventory(state,{request,configured:()=>true,cacheable:true,nationalEligibility:true,...options})
 });
+const handler=createCatalogHandler(publicInventoryRequest);
+const freshnessHandler=createCatalogHandler((path,options)=>publicInventoryRequest(freshnessDetailLookup(path),options));
 const seo=createSeoHandler({
   inventory:(state,options={})=>readInventory(state,{request:publicInventoryRequest,configured:()=>true,cacheable:true,nationalEligibility:true,...options}),
   resales:createResaleReader(publicInventoryRequest)
@@ -147,5 +150,5 @@ export default async function portal(req,res){
   if(path===INVESTMENT_PATH&&['GET','HEAD'].includes(req.method)){
     try{const rows=await readInventory('ES',{mode:'listing',request:publicInventoryRequest,configured:()=>true,cacheable:true,nationalEligibility:true});const html=investmentPage(groupEligibleDevelopments(rows).flatMap(g=>g.units),{preview:process.env.VERCEL_ENV==='preview'});res.setHeader('Content-Type','text/html; charset=utf-8');res.setHeader('X-Content-Type-Options','nosniff');res.setHeader('Cache-Control',process.env.VERCEL_ENV==='preview'?'no-store':'public, max-age=0, s-maxage=60, stale-while-revalidate=120');res.status(200);return req.method==='HEAD'?res.end():res.send(html)}catch{return handler(req,res)}
   }
-  return handler(req,res);
+  return (catalogFreshnessPilotPath(path)?freshnessHandler:handler)(req,res);
 }
