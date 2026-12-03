@@ -14,6 +14,17 @@ test('relative text advances with the São Paulo calendar and carries an absolut
   assert.match(badge('01/10/2026 09:54:36'),/<time datetime="2026-10-01"[^>]*>Atualizado em 01\/10\/2026/);
 });
 
+test('range follows live residential configurations, never invented marketing areas',()=>{
+  const project={path,price:1850000,units:[
+    {...unit('29/11/2026',1850000),area:48},
+    {...unit('01/12/2026',2100000),area:93},
+    {price:9999999,area:'invalid'}
+  ]};
+  assert.match(renderCatalogFreshness(project,now),/<span>48 a 93 m²<\/span> · <strong>A partir de R\$\s1\.850\.000<\/strong> · <time datetime="2026-11-29"/);
+  assert.match(renderCatalogFreshness({...project,units:[{...unit('29/11/2026',1850000),area:24.77}]},now),/24,77 m²/);
+  assert.doesNotMatch(renderCatalogFreshness({...project,units:[unit('29/11/2026')]},now),/m²/);
+});
+
 test('do not show future, malformed, absent or Supabase-only timestamps',()=>{
   for(const input of ['03/12/2026 01:00:00','31/11/2026 00:00:01','01/12/2026 45:20:00','<script>','',undefined])assert.doesNotMatch(badge(input),/<time|Atualizado/);
   assert.equal(renderCatalogFreshness({path,price:1850000,units:[unit('01/12/2026',2100000)]},now).includes('<time'),false);
