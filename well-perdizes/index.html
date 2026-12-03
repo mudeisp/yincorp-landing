@@ -289,6 +289,7 @@ footer{padding:40px 0 90px;text-align:center;color:var(--muted);font-size:11px}
 }
 
 </style>
+<script src="/public/lp-lead-conversion.js"></script>
 </head>
 <body>
 
@@ -1078,7 +1079,7 @@ trackOnce("landing_session_start",{
   },{once:true});
 });
 
-form.addEventListener("submit",async e=>{
+form.addEventListener("submit",YincorpLeadConversion.guard(async e=>{
  e.preventDefault();
 
  sendBehaviorEvent("lead_submit",{
@@ -1095,9 +1096,7 @@ form.addEventListener("submit",async e=>{
  submit.disabled=true;submit.textContent="REGISTRANDO...";status.style.display="none";
 
  try{
-  const response=await fetch("https://app.yincorp.com.br/api/lead",{
-   method:"POST",headers:{"Content-Type":"application/json"},
-   body:JSON.stringify({
+  const response=await YincorpLeadConversion.request(form,{
       nome,
       telefone,
       email,
@@ -1117,8 +1116,7 @@ form.addEventListener("submit",async e=>{
       offer_view:JOURNEY.offer_view,
       mensagem:"Lead gerado pela LP de dois feeds do Well Perdizes.",
       ...ATTR
-    })
-  });
+    },"https://app.yincorp.com.br/api/lead");
   const data=await response.json().catch(()=>({}));
   if(!response.ok||data.success!==true||(data.praedium!==true&&data.supabase!==true))throw new Error(data.error||"A API não confirmou o armazenamento do lead");
 
@@ -1137,7 +1135,7 @@ form.addEventListener("submit",async e=>{
   localStorage.setItem("yincorp_contact_email",email);
 
   if(typeof gtag==="function"){
-   gtag("event","conversion",{send_to:"AW-18371236623/Icu-CMS18_ccEI-mi7hE"});
+   YincorpLeadConversion.track(data);
    gtag("event","generate_lead",{source:"well_perdizes_feed"});
   }
   if(typeof fbq==="function")fbq("track","Lead",{content_name:"Well Perdizes"});
@@ -1157,7 +1155,7 @@ form.addEventListener("submit",async e=>{
  }catch(err){
   console.error(err);status.textContent="Não conseguimos registrar seus dados. Tente novamente.";status.style.display="block";submit.disabled=false;submit.textContent="TENTAR NOVAMENTE";
  }
-});
+}));
 
 /* =========================================================
    REVEAL DAS IMAGENS AO ROLAR
