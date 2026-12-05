@@ -145,6 +145,10 @@
   ],
   "headers": [
     {
+      "source": "/mike/:path*",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+    },
+    {
       "source": "/simone3/:path*",
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
     },
@@ -275,6 +279,10 @@
     }
   ],
   "rewrites": [
+    {
+      "source": "/mike",
+      "destination": "/mike/index.html"
+    },
     {
       "source": "/simone3",
       "destination": "/simone3/index.html"
