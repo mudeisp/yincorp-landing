@@ -145,6 +145,10 @@
   ],
   "headers": [
     {
+      "source": "/simone/:path*",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+    },
+    {
       "source": "/pietro.castellani",
       "headers": [
         {
@@ -263,6 +267,10 @@
     }
   ],
   "rewrites": [
+    {
+      "source": "/simone",
+      "destination": "/simone/index.html"
+    },
     {"source":"/lux-590-itaim/","destination":"/lux-590-itaim/index.html"},
     {"source":"/lux-590-itaim/pablo-slemenson/","destination":"/lux-590-itaim/pablo-slemenson/index.html"},
     {"source":"/lux-590-itaim/planta-266-m2/","destination":"/lux-590-itaim/planta-266-m2/index.html"},
