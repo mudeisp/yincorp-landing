@@ -150,6 +150,10 @@
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
     },
     {
+      "source": "/simone.celebrity/:path*",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+    },
+    {
       "source": "/simone.orlapaulistana/:path*",
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
     },
@@ -292,6 +296,10 @@
     {
       "source": "/mike",
       "destination": "/mike/index.html"
+    },
+    {
+      "source": "/simone.celebrity",
+      "destination": "/simone.celebrity/index.html"
     },
     {
       "source": "/simone.orlapaulistana",
