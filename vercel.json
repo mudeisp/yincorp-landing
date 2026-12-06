@@ -144,6 +144,7 @@
     }
   ],
   "headers": [
+    { "source": "/simone.casabrasileira/:path*", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] },
     {
       "source": "/mike/:path*",
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
@@ -287,6 +288,7 @@
     }
   ],
   "rewrites": [
+    { "source": "/simone.casabrasileira", "destination": "/simone.casabrasileira/index.html" },
     {
       "source": "/mike",
       "destination": "/mike/index.html"
