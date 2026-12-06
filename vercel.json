@@ -149,6 +149,10 @@
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
     },
     {
+      "source": "/simone.autoria/:path*",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+    },
+    {
       "source": "/simone3/:path*",
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
     },
@@ -282,6 +286,10 @@
     {
       "source": "/mike",
       "destination": "/mike/index.html"
+    },
+    {
+      "source": "/simone.autoria",
+      "destination": "/simone.autoria/index.html"
     },
     {
       "source": "/simone3",
