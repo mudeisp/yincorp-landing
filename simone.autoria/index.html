@@ -20,6 +20,31 @@ article{padding:30px 0 38px;border-top:1px solid var(--yi-line);scroll-margin-to
 dialog{padding:12px;border:0;border-radius:6px;max-width:96vw;max-height:96dvh}dialog::backdrop{background:color-mix(in srgb,var(--yi-ink) 88%,transparent)}dialog img{display:block;margin:auto;max-width:100%;max-height:80dvh;object-fit:contain}dialog form{text-align:right;margin-bottom:8px}dialog button{font:inherit;padding:8px 14px;cursor:pointer}
 @media(max-width:680px){.hero,article,nav{grid-template-columns:1fr}.hero img{aspect-ratio:16/10}.hero{gap:20px}article{gap:14px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.gallery{border-top:1px solid var(--yi-line);padding:32px 0}
+.cinema{position:relative;isolation:isolate;display:grid;align-items:end;min-height:clamp(380px,72vh,740px);overflow:hidden;border-radius:8px;background:var(--yi-ink);color:var(--yi-paper)}
+.cinema>img,.cinema::after{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.cinema>img{object-fit:cover;object-position:center}
+.cinema::after{content:"";background:linear-gradient(0deg,var(--yi-ink) 0%,transparent 85%)}
+.cinema-copy{padding:clamp(22px,6vw,68px);max-width:660px}
+.cinema-copy .eyebrow{color:var(--yi-engine-accent)}
+.cinema-copy h2{font-size:clamp(2.8rem,7vw,6rem);text-wrap:balance}
+.cinema-copy a{display:inline-block;margin-top:10px;padding:10px 0;text-underline-offset:5px}
+.gallery-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:18px}
+.photo{display:block;width:100%;cursor:zoom-in;padding:0;overflow:hidden;border:1px solid var(--yi-line);border-radius:6px;background:var(--yi-sand)}
+.photo img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.gallery-more summary{width:fit-content;margin-top:16px;padding:12px 16px;cursor:pointer;background:var(--yi-sand);border:1px solid var(--yi-line);border-radius:6px}
+.gallery-more summary:focus-visible{outline:3px solid var(--yi-bronze);outline-offset:4px}
+.gallery-entry{display:inline-block;margin-top:12px;text-underline-offset:5px}
+.viewer-controls{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:8px}
+.viewer-controls[hidden]{display:none}
+@media(max-width:680px){.gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cinema>img{object-position:center}}
+@supports(animation-timeline:view()){
+  @media(prefers-reduced-motion:no-preference){
+    .cinema>img{animation:cinema-pan linear both;animation-timeline:view();animation-range:entry 0% exit 100%}
+    @keyframes cinema-pan{from{transform:translateY(-5%) scale(1.2)}to{transform:translateY(5%) scale(1.06)}}
+  }
+}
 </style>
 </head>
 <body>
@@ -37,23 +62,98 @@ dialog{padding:12px;border:0;border-radius:6px;max-width:96vw;max-height:96dvh}d
 <a href="#unidade-31">Garden 31 · 535,73 m² <b>R$ 18.720.000</b></a>
 <a href="#unidade-331">Cobertura 331 · 726,26 m² <b>R$ 41.210.000</b></a>
 </nav>
+<a class="gallery-entry" href="#fotos">Ver fotos do empreendimento ↓</a>
 </section>
 <article id="unidade-21"><div class="unit"><p class="eyebrow">Unidade 21</p><h2>Garden</h2><p>474,41 m² privativos · 4 suítes · 5 vagas</p><strong>R$ 16.280.000</strong></div><div class="plans"><figure><button class="plan" type="button" aria-label="Ampliar Planta do garden de 474,41 m²"><img src="https://static.orulo.com.br/images/properties/xlarge/7eqp3z28fd4b1pt5o7k6sbsbu90r.jpg" alt="Planta do garden de 474,41 m²" loading="lazy"></button><figcaption>Planta do garden de 474,41 m² <span>Ampliar ↗</span></figcaption></figure></div></article>
 <article id="unidade-31"><div class="unit"><p class="eyebrow">Unidade 31</p><h2>Garden</h2><p>535,73 m² privativos · 4 suítes · 5 vagas</p><strong>R$ 18.720.000</strong></div><div class="plans"><figure><button class="plan" type="button" aria-label="Ampliar Planta do garden de 535,73 m²"><img src="https://static.orulo.com.br/images/properties/xlarge/x66arbanl3wpdnvapgwub44ilm4j.jpg" alt="Planta do garden de 535,73 m²" loading="lazy"></button><figcaption>Planta do garden de 535,73 m² <span>Ampliar ↗</span></figcaption></figure></div></article>
 <article id="unidade-331"><div class="unit"><p class="eyebrow">Unidade 331</p><h2>Cobertura duplex</h2><p>726,26 m² privativos · 5 suítes · 6 vagas</p><strong>R$ 41.210.000</strong><p class="note">A tabela comercial indica 726,26 m² para a unidade 331. As pranchas da galeria indicam 736,06 m² e são apresentadas como referência da tipologia. Confirme com a incorporadora a planta e a metragem da unidade.</p></div><div class="plans"><figure><button class="plan" type="button" aria-label="Ampliar Cobertura duplex · pavimento inferior"><img src="https://static.orulo.com.br/images/properties/xlarge/rv3eov48d8d13flv2z9sa8v6d2sj.jpg" alt="Cobertura duplex · pavimento inferior" loading="lazy"></button><figcaption>Cobertura duplex · pavimento inferior <span>Ampliar ↗</span></figcaption></figure><figure><button class="plan" type="button" aria-label="Ampliar Cobertura duplex · pavimento superior"><img src="https://static.orulo.com.br/images/properties/xlarge/ddhbjlk5s1kta9teocxpkzw9znql.jpg" alt="Cobertura duplex · pavimento superior" loading="lazy"></button><figcaption>Cobertura duplex · pavimento superior <span>Ampliar ↗</span></figcaption></figure></div></article>
+<section class="gallery" id="fotos" aria-labelledby="titulo-fotos">
+  <div class="cinema">
+    <img src="https://static.orulo.com.br/images/properties/large/oys42229ldlkg6g3k5jd624qf1xk.jpg" alt="Perspectiva do Horácio Lafer Autoria" loading="lazy" decoding="async">
+    <div class="cinema-copy"><p class="eyebrow">Arquitetura &amp; espaços</p><h2 id="titulo-fotos">Horácio Lafer Autoria em imagens</h2><a href="#galeria-autoria">Explorar galeria ↓</a></div>
+  </div>
+  <div class="gallery-grid" id="galeria-autoria"><button class="photo" type="button" data-photo="0" aria-label="Ampliar imagem 1"><img src="https://static.orulo.com.br/images/properties/large/xyg3f7pmhaewwcp8ycxqludbi68i.jpg" alt="Horácio Lafer Autoria · imagem 1" loading="lazy" decoding="async"></button>
+<button class="photo" type="button" data-photo="1" aria-label="Ampliar imagem 2"><img src="https://static.orulo.com.br/images/properties/large/62knr4m9pfq4blh9jn9vyfeublf9.jpg" alt="Horácio Lafer Autoria · imagem 2" loading="lazy" decoding="async"></button>
+<button class="photo" type="button" data-photo="8" aria-label="Ampliar imagem 9"><img src="https://static.orulo.com.br/images/properties/large/0btpmnkjbwngxyblxjs81zviluad.jpg" alt="Horácio Lafer Autoria · imagem 9" loading="lazy" decoding="async"></button>
+<button class="photo" type="button" data-photo="15" aria-label="Ampliar imagem 16"><img src="https://static.orulo.com.br/images/properties/large/l0kj4pi3rqw0kwb7kkfrir5so3p5.jpg" alt="Horácio Lafer Autoria · imagem 16" loading="lazy" decoding="async"></button></div>
+  <details class="gallery-more"><summary>Ver todas as fotos (29)</summary>
+    <div class="gallery-grid"><button class="photo" type="button" data-photo="2" aria-label="Ampliar imagem 3"><img src="https://static.orulo.com.br/images/properties/large/oys42229ldlkg6g3k5jd624qf1xk.jpg" alt="Horácio Lafer Autoria · imagem 3" loading="lazy" decoding="async"></button>
+<button class="photo" type="button" data-photo="3" aria-label="Ampliar imagem 4"><img src="https://static.orulo.com.br/images/properties/large/x5lj05g6rvoqynwo4i9gs96k9sw5.jpg" alt="Horácio Lafer Autoria · imagem 4" loading="lazy" decoding="async"></button>
+<button class="photo" type="button" data-photo="4" aria-label="Ampliar imagem 5"><img src="https://static.orulo.com.br/images/properties/large/bumn5w8ldfkfnlr3pt6a8im7igcd.jpg" alt="Horácio Lafer Autoria · imagem 5" loading="lazy" decoding="async"></button>
+<button class="photo" type="button" data-photo="5" aria-label="Ampliar imagem 6"><img src="https://static.orulo.com.br/images/properties/large/lmz12x8fcurueb6jh3jzu2mnf3a1.jpg" alt="Horácio Lafer Autoria · imagem 6" loading="lazy" decoding="async"></button>
+<button class="photo" type="button" data-photo="6" aria-label="Ampliar imagem 7"><img src="https://static.orulo.com.br/images/properties/large/ur138xllwqg1pdhqay46ve263edi.jpg" alt="Horácio Lafer Autoria · imagem 7" loading="lazy" decoding="async"></button>
+<button class="photo" type="button" data-photo="7" aria-label="Ampliar imagem 8"><img src="https://static.orulo.com.br/images/properties/large/9euva4ud3pjlhdbc2wuwqwv5xpfl.jpg" alt="Horácio Lafer Autoria · imagem 8" loading="lazy" decoding="async"></button>
+<button class="photo" type="button" data-photo="9" aria-label="Ampliar imagem 10"><img src="https://static.orulo.com.br/images/properties/large/5fckq6w1zv4xs8wmrll9q1ahr392.jpg" alt="Horácio Lafer Autoria · imagem 10" loading="lazy" decoding="async"></button>
+<button class="photo" type="button" data-photo="10" aria-label="Ampliar imagem 11"><img src="https://static.orulo.com.br/images/properties/large/045wdq7rc5h1cswryooubf0eum5t.jpg" alt="Horácio Lafer Autoria · imagem 11" loading="lazy" decoding="async"></button>
+<button class="photo" type="button" data-photo="11" aria-label="Ampliar imagem 12"><img src="https://static.orulo.com.br/images/properties/large/abmr5l2z8wx1v1iw8shd8e8uo4mt.jpg" alt="Horácio Lafer Autoria · imagem 12" loading="lazy" decoding="async"></button>
+<button class="photo" type="button" data-photo="12" aria-label="Ampliar imagem 13"><img src="https://static.orulo.com.br/images/properties/large/eup53vv05qzz5u8il1ct0tbgl0j4.jpg" alt="Horácio Lafer Autoria · imagem 13" loading="lazy" decoding="async"></button>
+<button class="photo" type="button" data-photo="13" aria-label="Ampliar imagem 14"><img src="https://static.orulo.com.br/images/properties/large/h5ymvtnfjps0upx42lgvfk05xs0n.jpg" alt="Horácio Lafer Autoria · imagem 14" loading="lazy" decoding="async"></button>
+<button class="photo" type="button" data-photo="14" aria-label="Ampliar imagem 15"><img src="https://static.orulo.com.br/images/properties/large/z92fkfuw8ewvhogyv89wi24ra1ep.jpg" alt="Horácio Lafer Autoria · imagem 15" loading="lazy" decoding="async"></button>
+<button class="photo" type="button" data-photo="16" aria-label="Ampliar imagem 17"><img src="https://static.orulo.com.br/images/properties/large/6cwz77czy4dyi5repghtf5ga6y3m.jpg" alt="Horácio Lafer Autoria · imagem 17" loading="lazy" decoding="async"></button>
+<button class="photo" type="button" data-photo="17" aria-label="Ampliar imagem 18"><img src="https://static.orulo.com.br/images/properties/large/kdk2g4oquyjt7qtdeacquoctrcoy.jpg" alt="Horácio Lafer Autoria · imagem 18" loading="lazy" decoding="async"></button>
+<button class="photo" type="button" data-photo="18" aria-label="Ampliar imagem 19"><img src="https://static.orulo.com.br/images/properties/large/ggi4wvifsbe3vtn8jqzvjw448qsl.jpg" alt="Horácio Lafer Autoria · imagem 19" loading="lazy" decoding="async"></button>
+<button class="photo" type="button" data-photo="19" aria-label="Ampliar imagem 20"><img src="https://static.orulo.com.br/images/properties/large/6t05fd12o6jnqzao19hqln41eo0v.jpg" alt="Horácio Lafer Autoria · imagem 20" loading="lazy" decoding="async"></button>
+<button class="photo" type="button" data-photo="20" aria-label="Ampliar imagem 21"><img src="https://static.orulo.com.br/images/properties/large/4v513vrbtif7m8hlevqjgjmb2f1l.jpg" alt="Horácio Lafer Autoria · imagem 21" loading="lazy" decoding="async"></button>
+<button class="photo" type="button" data-photo="21" aria-label="Ampliar imagem 22"><img src="https://static.orulo.com.br/images/properties/large/ezqd0w0edc1d1kwl5mpt1br4u93e.jpg" alt="Horácio Lafer Autoria · imagem 22" loading="lazy" decoding="async"></button>
+<button class="photo" type="button" data-photo="22" aria-label="Ampliar imagem 23"><img src="https://static.orulo.com.br/images/properties/large/pkbmd9reto774ro3rvwfo8m1697b.jpg" alt="Horácio Lafer Autoria · imagem 23" loading="lazy" decoding="async"></button>
+<button class="photo" type="button" data-photo="23" aria-label="Ampliar imagem 24"><img src="https://static.orulo.com.br/images/properties/large/3dfsekufu55f2zmn3u3i3hmd4wmn.jpg" alt="Horácio Lafer Autoria · imagem 24" loading="lazy" decoding="async"></button>
+<button class="photo" type="button" data-photo="24" aria-label="Ampliar imagem 25"><img src="https://static.orulo.com.br/images/properties/large/bnvs9uodhlr1cv0hlvjg8t2oaj1t.jpg" alt="Horácio Lafer Autoria · imagem 25" loading="lazy" decoding="async"></button>
+<button class="photo" type="button" data-photo="25" aria-label="Ampliar imagem 26"><img src="https://static.orulo.com.br/images/properties/large/6schryglav0bqjgumo51wa8vuwdw.jpg" alt="Horácio Lafer Autoria · imagem 26" loading="lazy" decoding="async"></button>
+<button class="photo" type="button" data-photo="26" aria-label="Ampliar imagem 27"><img src="https://static.orulo.com.br/images/properties/large/oswmtwaotf06yxdni74cwn4te9tx.jpg" alt="Horácio Lafer Autoria · imagem 27" loading="lazy" decoding="async"></button>
+<button class="photo" type="button" data-photo="27" aria-label="Ampliar imagem 28"><img src="https://static.orulo.com.br/images/properties/large/zi0sm385p3jp53vf7m0jp0sze256.jpg" alt="Horácio Lafer Autoria · imagem 28" loading="lazy" decoding="async"></button>
+<button class="photo" type="button" data-photo="28" aria-label="Ampliar imagem 29"><img src="https://static.orulo.com.br/images/properties/large/zlrz3nfw9ikujdqn8t3ief7zkkzz.jpg" alt="Horácio Lafer Autoria · imagem 29" loading="lazy" decoding="async"></button></div>
+  </details>
+  <p class="note">Imagens de divulgação · Namour / Órulo</p>
+</section>
 </main>
 <footer>Fonte dos valores, das plantas e da previsão de entrega: ficha Yincorp com dados Namour / Órulo. Preços, disponibilidade e entrega sujeitos a confirmação.</footer>
-<dialog aria-label="Planta ampliada"><form method="dialog"><button type="submit">Fechar</button></form><img alt=""></dialog>
+<dialog aria-label="Planta ampliada"><form method="dialog"><button type="submit">Fechar</button></form><img alt=""><div class="viewer-controls" hidden><button type="button" value="-1" aria-label="Foto anterior">←</button><output aria-live="polite"></output><button type="button" value="1" aria-label="Próxima foto">→</button></div></dialog>
 <script>
 const viewer = document.querySelector('dialog');
 const enlarged = viewer.querySelector('img');
+const photoControls = viewer.querySelector('.viewer-controls');
+const photoCounter = viewer.querySelector('output');
+const photos = [...document.querySelectorAll('[data-photo]')].sort((a, b) => a.dataset.photo - b.dataset.photo);
+let photoIndex = 0;
+
+function showImage(button) {
+  const image = button.querySelector('img');
+  enlarged.src = image.currentSrc || image.src;
+  enlarged.alt = image.alt;
+}
+
+function showPhoto(index) {
+  photoIndex = (index + photos.length) % photos.length;
+  showImage(photos[photoIndex]);
+  photoCounter.textContent = `${photoIndex + 1} de ${photos.length}`;
+}
+
 document.querySelectorAll('.plan').forEach((button) => {
   button.addEventListener('click', () => {
-    const image = button.querySelector('img');
-    enlarged.src = image.currentSrc || image.src;
-    enlarged.alt = image.alt;
+    photoControls.hidden = true;
+    viewer.setAttribute('aria-label', 'Planta ampliada');
+    showImage(button);
     viewer.showModal();
   });
+});
+
+photos.forEach((button) => {
+  button.addEventListener('click', () => {
+    photoControls.hidden = false;
+    viewer.setAttribute('aria-label', 'Galeria de imagens');
+    showPhoto(Number(button.dataset.photo));
+    viewer.showModal();
+  });
+});
+
+photoControls.querySelectorAll('button').forEach((button) => {
+  button.addEventListener('click', () => showPhoto(photoIndex + Number(button.value)));
+});
+
+viewer.addEventListener('keydown', (event) => {
+  if (photoControls.hidden || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+  event.preventDefault();
+  showPhoto(photoIndex + (event.key === 'ArrowLeft' ? -1 : 1));
 });
 </script>
 </body>
