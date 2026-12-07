@@ -144,6 +144,7 @@
     }
   ],
   "headers": [
+    { "source": "/steph2/:path*", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] },
     { "source": "/steph/:path*", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] },
     { "source": "/simone.casabrasileira/:path*", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] },
     {
@@ -293,6 +294,7 @@
     }
   ],
   "rewrites": [
+    { "source": "/steph2", "destination": "/steph2/index.html" },
     { "source": "/steph", "destination": "/steph/index.html" },
     { "source": "/simone.casabrasileira", "destination": "/simone.casabrasileira/index.html" },
     {
