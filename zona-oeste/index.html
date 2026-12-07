@@ -129,7 +129,8 @@ footer{padding:40px 0 110px;background:var(--secondary);border-top:1px solid var
 @media(max-width:900px){.family-nav{padding-right:24px;padding-top:76px;min-height:130px}.family-nav-links{gap:6px 16px}.content-grid,.contact-grid,.property-grid,.price-box,.price-grid,.location-grid,.location-box,.offer-grid,.two-col,.condition-grid,.map-box,.layout{grid-template-columns:1fr}.facts-grid,.facts:not(section):not(:has(.facts-grid)),.metrics,.property-features,.amenities-grid,div.amenities,.analysis-grid,.analysis-box,.local-grid,.differential-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.container{width:calc(100% - 32px)}section{padding:48px 0}.family-nav{position:relative;display:block;padding:76px 16px 8px;min-height:128px}.family-brand{position:absolute;top:25px;left:16px;font-size:16px}.family-nav-links{font-size:16px;gap:4px 14px;overflow-x:auto;white-space:nowrap}.family-nav-links a{min-height:44px}.hero{padding:40px 0}.hero h1{font-size:36px}.hero-subtitle,.hero-sub,.hero-description{font-size:18px}.hero-media{width:calc(100% - 32px);margin-bottom:24px}.hero-media img{max-height:300px}.hero-photo{max-height:300px}.content-card,.contact-card,.location-card,.price-main,.analysis-card,.analysis-item,.local-card,.invest-card,.offer-card,.condition-card,.panel,.sidebar-card,.price-card,.differential{padding:22px}.facts-grid,.facts:not(section):not(:has(.facts-grid)),.metrics,.property-features,.amenities-grid,div.amenities{gap:12px}.fact,.amenity,.property-feature,.metric{padding:16px}.fact strong,.property-feature strong,.metric strong{font-size:22px;overflow-wrap:anywhere}.analysis-grid,.analysis-box,.local-grid,.differential-grid,.invest-grid,.media-grid,.products{grid-template-columns:1fr}.hero-actions,.hero-buttons,.btn-row{flex-direction:column;align-items:stretch}.btn{padding:14px 18px}.vertical-grid{grid-template-columns:1fr;max-width:360px}.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}#leadForm{padding:20px}.wa-modal-card{padding:24px 20px}.wa-modal-card h3{font-size:26px}.wa-modal-kicker{font-size:16px}.family-float{right:max(12px,env(safe-area-inset-right));max-width:min(268px,calc(100% - 24px));font-size:14px;padding:11px 14px;min-height:48px}.family-float-top{top:max(10px,env(safe-area-inset-top));max-width:198px}.family-float-bottom{bottom:max(12px,env(safe-area-inset-bottom))}.footer-inner{display:block}footer{padding-bottom:110px}.offer-price{padding:22px}.hero-numbers{gap:16px}.hero-numbers>div{min-width:110px}html{scroll-padding-top:160px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-</style></head>
+</style><script src="/public/lp-lead-conversion.js"></script>
+</head>
 <body data-page="zona-oeste">
 <!-- =====================================================
        HEADER
@@ -653,7 +654,7 @@ footer{padding:40px 0 110px;background:var(--secondary);border-top:1px solid var
        JAVASCRIPT
   ====================================================== -->
 
-<a class="family-float family-float-top" href="https://app.yincorp.com.br/" id="appOpportunitiesButton">EXPLORAR CATÁLOGO NO APP</a><button aria-controls="whatsappLeadModal" aria-haspopup="dialog" class="family-float family-float-bottom" id="whatsappButton" type="button">FALAR COM O ESPECIALISTA</button><script id="yincorp-page-config" type="application/json">{"slug": "zona-oeste", "name": "Zona Oeste Nobre", "payload": {"propertyType": "Relatório imobiliário"}, "phone": "5511992976368", "ads": "AW-18371236623/Icu-CMS18_ccEI-mi7hE"}</script><script id="yincorp-family-behavior">/* Shared LP infrastructure. Page-specific IDs remain in each original head. */
+<a class="family-float family-float-top" href="https://app.yincorp.com.br/" id="appOpportunitiesButton">EXPLORAR CATÁLOGO NO APP</a><button aria-controls="whatsappLeadModal" aria-haspopup="dialog" class="family-float family-float-bottom" id="whatsappButton" type="button">FALAR COM O ESPECIALISTA</button><script id="yincorp-page-config" type="application/json">{"slug": "zona-oeste", "name": "Zona Oeste Nobre", "payload": {"propertyType": "Relatório imobiliário"}, "phone": "5511992976368"}</script><script id="yincorp-family-behavior">/* Shared LP infrastructure. Page-specific IDs remain in each original head. */
 (function(){
 'use strict';
 const cfg=JSON.parse(document.getElementById('yincorp-page-config').textContent);
@@ -704,7 +705,7 @@ function bind(form,isWhatsApp){
   const payload={nome,telefone,email,perfil,origem:cfg.slug,source:cfg.slug,empreendimento:cfg.name,property:cfg.name,propertyName:cfg.name,...cfg.payload,pagina:location.href,page:location.href,landing_page:location.href,product_slug:cfg.slug,createdAt:new Date().toISOString(),mensagem:message?message.value.trim():'Lead iniciado pela LP '+cfg.name+'.',...tracking,utms:Object.fromEntries(keys.filter(k=>k.startsWith('utm_')).map(k=>[k,tracking[k]]))};
   state.pending=true;button.disabled=true;button.textContent='REGISTRANDO...';status.style.display='none';form.setAttribute('aria-busy','true');
   try{
-   const response=await fetch('https://app.yincorp.com.br/api/lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+   const response=await YincorpLeadConversion.request(form,payload,'https://app.yincorp.com.br/api/lead');
    const data=await response.json().catch(()=>({}));
    if(!response.ok||!data||data.success!==true||(data.praedium!==true&&data.supabase!==true))throw new Error('A API não confirmou o armazenamento do lead');
    state.confirmed=true;
@@ -712,7 +713,7 @@ function bind(form,isWhatsApp){
    // Nothing below is executed unless the API confirms storage.
    let finish;const adsSent=new Promise(resolve=>{finish=resolve;});
    const timer=setTimeout(finish,1500); // bounded wait for tag delivery, never a substitute for API confirmation
-   try{if(typeof window.gtag==='function')window.gtag('event','conversion',{send_to:cfg.ads,event_callback:finish,event_timeout:1500,transport_type:'beacon'});else finish();}catch(_){finish();}
+   if(!YincorpLeadConversion.track(data,finish))finish();
    ga('generate_lead',{form_name:cfg.slug+(isWhatsApp?'_whatsapp':'_lead'),lead_source:isWhatsApp?'whatsapp_button':cfg.slug,property:cfg.name,property_type:cfg.payload.propertyType||'Imóvel',...(cfg.payload.property_value?{value:cfg.payload.property_value,currency:'BRL'}:{}),gclid_present:!!tracking.gclid});
    meta('Lead',{content_category:isWhatsApp?'WhatsApp':(cfg.payload.propertyType||'Imóvel'),...(cfg.payload.property_value?{value:cfg.payload.property_value,currency:'BRL'}:{})},true);
    if(isWhatsApp)ga('whatsapp_click',{source:cfg.slug,location:'floating'});

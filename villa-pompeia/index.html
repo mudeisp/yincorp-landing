@@ -1906,6 +1906,7 @@
     }
 
 </style>
+<script src="/public/lp-lead-conversion.js"></script>
 </head>
 
 <body>
@@ -3883,7 +3884,7 @@
 
   whatsappLeadForm.addEventListener(
     'submit',
-    async function(event){
+    YincorpLeadConversion.guard(async function(event){
 
       event.preventDefault();
 
@@ -3931,18 +3932,7 @@
       try{
 
         const response =
-          await fetch(
-            'https://app.yincorp.com.br/api/lead',
-            {
-
-              method:'POST',
-
-              headers:{
-                'Content-Type':
-                  'application/json'
-              },
-
-              body:JSON.stringify({
+          await YincorpLeadConversion.request(this, {
 
                 nome:nome,
 
@@ -3999,10 +3989,7 @@
                 utm_term:
                   YINCORP_TRACKING.utm_term
 
-              })
-
-            }
-          );
+              }, 'https://app.yincorp.com.br/api/lead');
 
 
         const data =
@@ -4056,14 +4043,7 @@
           typeof gtag === 'function'
         ){
 
-          gtag(
-            'event',
-            'conversion',
-            {
-              'send_to':
-                'AW-18371236623/Icu-CMS18_ccEI-mi7hE'
-            }
-          );
+          YincorpLeadConversion.track(data);
 
 
           gtag(
@@ -4158,7 +4138,7 @@
 
       }
 
-    }
+    })
   );
 
 
@@ -4166,7 +4146,7 @@
 
   document
     .getElementById('leadForm')
-    .addEventListener('submit',async function(e){
+    .addEventListener('submit',YincorpLeadConversion.guard(async function(e){
 
       e.preventDefault();
 
@@ -4222,16 +4202,7 @@
 
       try{
 
-        const response = await fetch(
-          'https://app.yincorp.com.br/api/lead',
-          {
-            method:'POST',
-
-            headers:{
-              'Content-Type':'application/json'
-            },
-
-            body:JSON.stringify({
+        const response = await YincorpLeadConversion.request(this, {
 
               nome:name,
 
@@ -4269,9 +4240,7 @@
 
               utm_term:YINCORP_TRACKING.utm_term
 
-            })
-          }
-        );
+            }, 'https://app.yincorp.com.br/api/lead');
 
 
         const data =
@@ -4309,14 +4278,7 @@
 
         if(typeof gtag === 'function'){
 
-          gtag(
-            'event',
-            'conversion',
-            {
-              'send_to':
-                'AW-18371236623/Icu-CMS18_ccEI-mi7hE'
-            }
-          );
+          YincorpLeadConversion.track(data);
 
         }
 
@@ -4390,7 +4352,7 @@
 
       }
 
-    });
+    }));
 
 
   /* FORM START */
