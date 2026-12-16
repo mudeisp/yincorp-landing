@@ -144,6 +144,7 @@
     }
   ],
   "headers": [
+    { "source": "/Jean.2/:path*", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] },
     { "source": "/steph2-pt/:path*", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] },
     { "source": "/steph2/:path*", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] },
     { "source": "/steph/:path*", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] },
@@ -296,6 +297,7 @@
     }
   ],
   "rewrites": [
+    { "source": "/Jean.2", "destination": "/Jean.2/index.html" },
     { "source": "/steph2-pt", "destination": "/steph2-pt/index.html" },
     { "source": "/steph2", "destination": "/steph2/index.html" },
     { "source": "/steph", "destination": "/steph/index.html" },
