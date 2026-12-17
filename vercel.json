@@ -297,6 +297,7 @@
     }
   ],
   "rewrites": [
+    { "source": "/Daniel.Maranh(ã|a|%C3%A3|%c3%a3)o", "destination": "/daniel-recife/index.html" },
     { "source": "/Jean.2", "destination": "/Jean.2/index.html" },
     { "source": "/steph2-pt", "destination": "/steph2-pt/index.html" },
     { "source": "/steph2", "destination": "/steph2/index.html" },
