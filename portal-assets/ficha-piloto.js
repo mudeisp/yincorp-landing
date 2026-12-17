@@ -1,34 +1,30 @@
-// Keep the existing lead validation and persistence. Only personalize the
-// selected CTA and the user-initiated WhatsApp continuation after a saved lead.
-const tableDialog=document.getElementById('contact-dialog');
+import {contactMessage,contactReference,contactUrl} from './ficha-contact-message.js';
+
+const icon=document.querySelector('.yi-contact-dock a.yi-whatsapp-icon');
+if(icon){
+  try{
+    const {project}=JSON.parse(document.getElementById('portal-data')?.textContent||'{}');
+    const reference=contactReference();
+    icon.href=contactUrl(contactMessage(project?.name,{reference}));
+  }catch{
+    // The server link still opens with a property-specific message.
+  }
+}
 const tableHeading=document.getElementById('contact-title');
-const tableFeedback=document.getElementById('contact-feedback');
-if(tableDialog&&tableHeading&&tableFeedback){
+const tableDialog=document.getElementById('contact-dialog');
+const contactForm=document.getElementById('portal-lead');
+if(tableHeading&&tableDialog&&contactForm){
   const originalHeading=tableHeading.textContent;
   const intro=tableDialog.querySelector('p:nth-of-type(2)');
   const originalIntro=intro?.textContent;
-  let tableRequested=false;
-  const alreadyPrepared=new WeakSet();
   document.addEventListener('click',event=>{
     const button=event.target instanceof Element?event.target.closest('[data-contact]'):null;
     if(!button)return;
-    tableRequested=button.dataset.contactIntent==='table';
+    const tableRequested=button.dataset.contactIntent==='table';
+    contactForm.dataset.contactPurpose=tableRequested?'table':'info';
     tableHeading.textContent=tableRequested?'Receber tabela atualizada':originalHeading;
     if(intro)intro.textContent=tableRequested?'Escolha a configuração. Depois do cadastro, solicite a tabela vigente pelo WhatsApp.':originalIntro;
   },{capture:true});
-  const observer=new MutationObserver(()=>{
-    if(!tableRequested)return;
-    const link=tableFeedback.querySelector('a[href]');
-    if(!link||alreadyPrepared.has(link))return;
-    const url=new URL(link.href);
-    if(url.protocol!=='https:'||url.hostname!=='wa.me'||!url.searchParams.get('text'))return;
-    alreadyPrepared.add(link);
-    const prior=url.searchParams.get('text').trim();
-    url.searchParams.set('text',prior+' Gostaria de receber a tabela de preços atualizada dessa configuração, por favor.');
-    link.href=url.href;
-    link.textContent='Pedir tabela no WhatsApp ↗';
-  });
-  observer.observe(tableFeedback,{childList:true,subtree:true});
 }
 // Preserve the portal contact handler. Only enhance the stock jump.
 document.querySelectorAll('[data-yi-open-units]').forEach(control=>{

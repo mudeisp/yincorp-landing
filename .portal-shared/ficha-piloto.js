@@ -1,3 +1,4 @@
+import {contactMessage,contactUrl} from '../portal-assets/ficha-contact-message.js';
 const AUTORAL='/sp/sao-paulo/empreendimento/autoral-moema-residencial--orulo-47533';
 const ARBOREA='/sp/sao-paulo/empreendimento/arborea-itaim--orulo-18922';
 const nf=new Intl.NumberFormat('pt-BR');
@@ -17,10 +18,10 @@ export function stockNumbers(units){
   }
   return Number.isSafeInteger(total)?{total,gardens,other:total-gardens}:null;
 }
-export function stockDock(units){
+export function stockDock(units,name){
   const result=stockNumbers(units),count=result&&nf.format(result.total);
   const title=result?.total>0?'Estoque disponível':'Consultar estoque';
-  return `<div class="yi-contact-dock" role="group" aria-label="Atendimento Yincorp"><a class="yi-stock-cta" href="#tipologias" data-yi-open-units${count!==null?` aria-label="${title}: ${count} unidades informadas no catálogo"`:''}><span>${title}</span>${count!==null?`<strong class="yi-stock-badge">${count}</strong>`:''}</a><button class="yi-table-cta" type="button" data-contact="" data-contact-intent="table">Receber tabela</button><a class="yi-whatsapp yi-whatsapp-icon" href="https://wa.me/5511992976368" target="_blank" rel="noopener noreferrer" aria-label="Abrir conversa no WhatsApp" title="Abrir conversa no WhatsApp"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 11.9a8.8 8.8 0 0 1-13 7.7L3.3 21l1.4-4.5a8.8 8.8 0 1 1 16.1-4.6Z"/><path d="M8.6 7.8c-.7.2-.9 1.1-.7 1.9.5 2.5 3 5 5.4 5.6.9.2 1.9 0 2.1-.8l.2-.8-2.3-1.1-.7 1c-1.5-.6-2.6-1.8-3.2-3.2l.9-.7-1-2.2Z"/></svg></a></div>`;
+  return `<div class="yi-contact-dock" role="group" aria-label="Atendimento Yincorp"><a class="yi-stock-cta" href="#tipologias" data-yi-open-units${count!==null?` aria-label="${title}: ${count} unidades informadas no catálogo"`:''}><span>${title}</span>${count!==null?`<strong class="yi-stock-badge">${count}</strong>`:''}</a><button class="yi-table-cta" type="button" data-contact="" data-contact-intent="table">Receber tabela</button><a class="yi-whatsapp yi-whatsapp-icon" href="${contactUrl(contactMessage(name)).replaceAll('&','&amp;')}" target="_blank" rel="noopener noreferrer" aria-label="Abrir conversa no WhatsApp" title="Abrir conversa no WhatsApp"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 11.9a8.8 8.8 0 0 1-13 7.7L3.3 21l1.4-4.5a8.8 8.8 0 1 1 16.1-4.6Z"/><path d="M8.6 7.8c-.7.2-.9 1.1-.7 1.9.5 2.5 3 5 5.4 5.6.9.2 1.9 0 2.1-.8l.2-.8-2.3-1.1-.7 1c-1.5-.6-2.6-1.8-3.2-3.2l.9-.7-1-2.2Z"/></svg></a></div>`;
 }
 export function stockNote(units){
   const r=stockNumbers(units);
@@ -46,17 +47,19 @@ export function refineFicha(body,path,environment){
   const quick=`<section class="wrap yi-layout-quick" aria-label="Explore a ficha"><div><p class="art-kicker">DISPONIBILIDADE DO EMPREENDIMENTO</p>${number===null?'':`<p class="yi-preview-facts"><strong>${number} ${stock.total===1?'unidade informada':'unidades informadas'} no catálogo</strong></p>`}<p class="yi-preview-note">Confirme disponibilidade e valores.</p></div><nav aria-label="Atalhos da ficha"><a class="button primary" href="#plantas">Ver plantas</a><a class="button secondary" href="#tipologias" data-yi-open-units>Ver valores</a><a class="editorial-link" href="#yincorp-intelligence">Comparar ↓</a><a class="editorial-link" href="#localizacao">Mapa</a><a class="editorial-link" href="#ficha-tecnica">Ficha técnica</a></nav></section>`;
   const dock=/<div class="mobile-contact"><div><small>[\s\S]*?<\/small><strong>[\s\S]*?<\/strong><\/div><button[^>]*data-contact="[^"]*"[^>]*>[\s\S]*?<\/button><\/div>/;
   if(!dock.test(body))return body;
+  const config=/<script id="portal-data" type="application\/json">([\s\S]*?)<\/script>/.exec(body);
+  let project;
+  try{project=JSON.parse(config?.[1]||'{}').project;}catch{}
   let out=body.replace(details[0],details[0].replace('</summary>','</summary>'+stockNote(units)))
-    .replace(dock,stockDock(units))
+    .replace(dock,stockDock(units,project?.name))
     .replace(/(<section class="(?:art-cover[^"]*|hero yi-property-hero)"[^>]*>[\s\S]*?<\/section>)/,'$1'+quick)
     .replace(/<figcaption>\s*Imagem do empreendimento\s*<\/figcaption>/gi,'')
     .replace(/<figure class="art-photo art-street"[^>]*>[\s\S]*?<\/figure>/,'')
     .replace(/(<details class="art-specifications")>/,'$1 open>')
     .replace(/<button class="button primary" data-contact="">Consultar disponibilidade ↗<\/button>/,'<button class="button primary" type="button" data-contact="">Falar no WhatsApp ↗</button>');
-  const config=/<script id="portal-data" type="application\/json">([\s\S]*?)<\/script>/.exec(body);
   let photo;
   try{
-    const url=new URL(JSON.parse(config?.[1]||'{}').project?.photos?.[0]);
+    const url=new URL(project?.photos?.[0]);
     if(url.protocol==='https:'&&url.hostname==='static.orulo.com.br'&&/^\/images\/properties\/[a-z]+\/[a-z0-9_.-]+$/i.test(url.pathname))photo=url.origin+url.pathname;
   }catch{}
   if(photo)out=out.replace(/<figure class="art-cover-image art-cover-video"[^>]*>[\s\S]*?<\/figure>/,original=>{
@@ -69,5 +72,5 @@ export function refineFicha(body,path,environment){
     :out.replace('<section class="art-availability wrap"',compass+'<section class="art-availability wrap"');
   out=out.replace(/<div class="map-placeholder art-map">[\s\S]*?data-map="https:\/\/www\.google\.com\/maps\?q=(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)&amp;output=embed"[\s\S]*?<\/div>/,
     (_,lat,lng)=>`<div class="yi-map-open"><iframe title="Mapa de localização do empreendimento" src="https://www.google.com/maps?q=${lat},${lng}&amp;z=16&amp;output=embed" loading="lazy" width="680" height="360" referrerpolicy="no-referrer"></iframe><a href="https://www.google.com/maps/search/?api=1&amp;query=${lat},${lng}" target="_blank" rel="noopener noreferrer">Abrir no Google Maps ↗</a></div>`);
-  return out.replace('</head>','<link rel="stylesheet" href="/portal-assets/ficha-piloto.css"><script defer src="/portal-assets/ficha-piloto.js"></script></head>');
+  return out.replace('src="/assets/js/portal.js"','src="/portal-assets/portal-ficha-piloto.js"').replace('</head>','<link rel="stylesheet" href="/portal-assets/ficha-piloto.css"><script type="module" src="/portal-assets/ficha-piloto.js?v=contato-ref1"></script></head>');
 }
