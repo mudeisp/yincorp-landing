@@ -30,7 +30,32 @@ test('table request and icon are separate controls and keep the existing contact
  assert.match(dock,/<button class="yi-table-cta" type="button" data-contact="" data-contact-intent="table">Receber tabela<\/button>/);
  const icon=/<a class="yi-whatsapp yi-whatsapp-icon"[^>]+>/.exec(dock)?.[0];
  assert.ok(icon);
- assert.match(icon,/href="https:\/\/wa\.me\/5511992976368"/);
+ assert.match(icon,/href="https:\/\/wa\.me\/5511992976368\?text=/);
  assert.doesNotMatch(icon,/data-contact/);
  assert.match(icon,/rel="noopener noreferrer"/);
+});
+
+test('direct WhatsApp uses the development and a 12-character reference', async()=>{
+ const {contactMessage,contactUrl,contactReference}=await import('./portal-assets/ficha-contact-message.js');
+ const ref=contactReference({randomUUID:()=> 'aabbccdd-eeff-4a11-8000-000000000000'});
+ assert.equal(ref,'AABBCCDDEEFF');
+ const text=contactMessage('Autoral Moema - Residencial',{reference:ref});
+ assert.equal(text,'Olá! Tenho interesse no Autoral Moema Residencial que vi na Yincorp. Gostaria de mais informações.\nRef AABBCCDDEEFF');
+ assert.equal(new URL(contactUrl(text)).searchParams.get('text'),text);
+});
+test('form sends the same reference and message to the existing lead API and the continuation',async()=>{
+ const {createFichaLeadSubmit}=await import('./portal-assets/ficha-piloto-lead.js');
+ const captured=[];let builds=0;
+ const submit=createFichaLeadSubmit({getPurpose:()=> 'table',makeReference:()=>{builds++;return 'AABBCCDDEEFF';},save:async p=>{captured.push(p);return {supabase:true,success:true,lead_id:'fixture'};}});
+ const input={empreendimento:'Autoral Moema - Residencial',property_id:'fixture-1',lead_event_id:'fixture-event',mensagem:'original'};
+ const first=await submit(input);
+ const second=await submit(input);
+ assert.equal(builds,1);
+ assert.equal(first.yincorpContact.href,second.yincorpContact.href);
+ assert.equal(captured[0].lead_event_id,'fixture-event');
+ assert.equal(captured[0].property_id,'fixture-1');
+ assert.equal(captured[0].mensagem,new URL(first.yincorpContact.href).searchParams.get('text'));
+ assert.equal(captured[0].lead_summary,captured[0].mensagem);
+ assert.match(captured[0].mensagem,/tabela de preços atualizada\.\nRef AABBCCDDEEFF$/);
+ assert.equal(input.mensagem,'original');
 });

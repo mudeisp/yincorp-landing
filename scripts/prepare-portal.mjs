@@ -1,3 +1,4 @@
+import {makeFichaPilotClient} from './ficha-piloto-client.mjs';
 import { readFile,writeFile,mkdir,copyFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { resolve,dirname,sep } from 'node:path';
@@ -22,6 +23,7 @@ await Promise.all(manifest.files.map(async file=>{
   }else if(createHash('sha256').update(bytes).digest('hex')!==file.sha256)throw new Error(`Shared source integrity mismatch: ${file.source}`);
   await mkdir(dirname(target),{recursive:true});await writeFile(target,bytes);
 }));
+await writeFile(resolve(root,'portal-assets/portal-ficha-piloto.js'),makeFichaPilotClient(await readFile(resolve(root,'portal-assets/portal.js'),'utf8')));
 await Promise.all(['global-experience.css', 'global-experience.js'].map(file =>
   copyFile(resolve(root, 'public', file), resolve(root, 'portal-assets', file))
 ));
