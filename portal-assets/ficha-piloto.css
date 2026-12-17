@@ -40,3 +40,7 @@ body:has(dialog[open]) .yi-contact-dock{visibility:hidden}
  .yi-stock-cta{padding-inline:4px;font-size:clamp(9px,3vw,13px)}
  .yi-stock-badge{min-width:22px;padding-inline:3px}
 }
+/* Keep the original direct WhatsApp behavior without stacking two buttons. */
+body:has(.yi-contact-dock) #ynt-whatsapp-float:not(.yi-whatsapp-icon){display:none!important}
+.yi-contact-dock #ynt-whatsapp-float.yi-whatsapp-icon{display:inline-grid!important;place-items:center;position:static;inset:auto;z-index:auto}
+.yi-contact-dock #ynt-whatsapp-float.yi-whatsapp-icon svg{width:23px;height:23px}
