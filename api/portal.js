@@ -1,3 +1,4 @@
+import {serveFichaMobileQA} from '../lib/ficha-mobile-qa.js';
 import {refineFicha} from '../.portal-shared/ficha-piloto.js';
 import {architectureRoot,architectureSitemap,serveArchitecture} from '../lib/architecture.mjs';
 import {createLaunchHandler,rewriteLaunchLinks,launches,launchPath} from '../lib/sp-launches.js';
@@ -79,6 +80,7 @@ const seo=createSeoHandler({
 export default async function portal(req,res){
   const url=new URL(req.url||'/', 'https://www.yincorp.com.br');
   const path=String(req.query?.portalPath||url.searchParams.get('portalPath')||url.pathname);
+  if(path==='/__qa/ficha-mobile')return serveFichaMobileQA(req,res,url,process.env.VERCEL_ENV);
   const architecturePreview=process.env.VERCEL_ENV!=='production'||req.headers?.host!=='www.yincorp.com.br';
   if(serveArchitecture(req,res,path,{preview:architecturePreview}))return;
   if(servePublishedEditorial(req,res,path,{preview:architecturePreview}))return;

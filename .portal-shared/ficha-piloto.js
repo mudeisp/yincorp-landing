@@ -1,9 +1,10 @@
 import {contactMessage,contactUrl} from '../portal-assets/ficha-contact-message.js';
 const AUTORAL='/sp/sao-paulo/empreendimento/autoral-moema-residencial--orulo-47533';
 const ARBOREA='/sp/sao-paulo/empreendimento/arborea-itaim--orulo-18922';
+export const FICHA_ENXUTA_QA='/sp/sao-paulo/empreendimento/emiie-residencial--orulo-66293';
 const nf=new Intl.NumberFormat('pt-BR');
 export function fichaPilot(path,kind,preview,environment){
-  return kind==='development'&&(path===AUTORAL||(path===ARBOREA&&preview===true&&environment==='preview'));
+  return kind==='development'&&(path===AUTORAL||([ARBOREA,FICHA_ENXUTA_QA].includes(path)&&preview===true&&environment==='preview'));
 }
 export function stockNumbers(units){
   if(!Array.isArray(units)||!units.length)return null;
@@ -44,7 +45,9 @@ export function refineFicha(body,path,environment){
     return {stock:m?Number(m[1].replaceAll('.','')):null,unitType:type?.[1]||''};
   });
   const stock=stockNumbers(units),number=stock?nf.format(stock.total):null;
-  const quick=`<section class="wrap yi-layout-quick" aria-label="Explore a ficha"><div><p class="art-kicker">DISPONIBILIDADE DO EMPREENDIMENTO</p>${number===null?'':`<p class="yi-preview-facts"><strong>${number} ${stock.total===1?'unidade informada':'unidades informadas'} no catálogo</strong></p>`}<p class="yi-preview-note">Confirme disponibilidade e valores.</p></div><nav aria-label="Atalhos da ficha"><a class="button primary" href="#plantas">Ver plantas</a><a class="button secondary" href="#tipologias" data-yi-open-units>Ver valores</a><a class="editorial-link" href="#yincorp-intelligence">Comparar ↓</a><a class="editorial-link" href="#localizacao">Mapa</a><a class="editorial-link" href="#ficha-tecnica">Ficha técnica</a></nav></section>`;
+  const plants=body.includes('id="plantas"')&&/data-art-plan=/.test(body);
+  const docs=body.includes('id="book-documentos"')&&body.includes('class="commercial-book"');
+  const quick=`<section class="wrap yi-layout-quick" aria-label="Explore a ficha"><div><p class="art-kicker">DISPONIBILIDADE DO EMPREENDIMENTO</p>${number===null?'':`<p class="yi-preview-facts"><strong>${number} ${stock.total===1?'unidade informada':'unidades informadas'} no catálogo</strong></p>`}<p class="yi-preview-note">Confirme disponibilidade e valores.</p></div><nav aria-label="Atalhos da ficha">${plants?'<a class="button primary" href="#plantas">Ver plantas</a>':''}${docs?'<a class="editorial-link" href="#book-documentos">Book e tabela</a>':''}<a class="button secondary" href="#tipologias" data-yi-open-units>Ver valores</a><a class="editorial-link" href="#yincorp-intelligence">Comparar ↓</a><a class="editorial-link" href="#localizacao">${body.includes('data-map=')?'Mapa':'Localização'}</a><a class="editorial-link" href="#ficha-tecnica">Ficha técnica</a></nav></section>`;
   const dock=/<div class="mobile-contact"><div><small>[\s\S]*?<\/small><strong>[\s\S]*?<\/strong><\/div><button[^>]*data-contact="[^"]*"[^>]*>[\s\S]*?<\/button><\/div>/;
   if(!dock.test(body))return body;
   const config=/<script id="portal-data" type="application\/json">([\s\S]*?)<\/script>/.exec(body);
