@@ -31,3 +31,12 @@ body:has(dialog[open]) .yi-contact-dock{visibility:hidden}
 .yi-stock-badge{display:grid;min-width:25px;height:24px;padding-inline:4px;place-items:center;border-radius:999px;background:#fff4d9;color:#422c12;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
 @media(max-width:380px){.yi-stock-badge{min-width:21px;height:21px}.yi-stock-cta{font-size:clamp(9px,3.1vw,12px)}}
 .yi-stock-note strong{color:var(--yi-ink,#29251f)}
+.yi-table-cta{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 15px;border:1px solid #8c6b37;border-radius:24px;background:#fff8ec;color:#3f2c0e;cursor:pointer;font:700 13px/1.18 var(--sans,system-ui);white-space:nowrap;box-shadow:0 4px 12px #362c2320}
+.yi-table-cta:hover{background:#f3e6d0}.yi-table-cta:focus-visible{outline:3px solid #996b2f;outline-offset:3px}
+.yi-whatsapp.yi-whatsapp-icon{width:46px;height:46px;min-width:46px;padding:0;border-radius:50%}.yi-whatsapp.yi-whatsapp-icon svg{width:21px;height:21px}
+@media(max-width:760px){
+ .yi-contact-dock{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) 46px;gap:6px;padding-inline:10px}
+ .yi-table-cta{padding-inline:4px;font-size:clamp(10px,3.1vw,13px)}
+ .yi-stock-cta{padding-inline:4px;font-size:clamp(9px,3vw,13px)}
+ .yi-stock-badge{min-width:22px;padding-inline:3px}
+}
