@@ -1,25 +1,3 @@
-// Reuse the original direct WhatsApp button in the public bar when available.
-// In protected previews the original is deliberately disabled; use the form demo.
-const pilotDock=document.querySelector('.yi-contact-dock');
-if(pilotDock){
-  let publicPage=false;
-  try { publicPage=JSON.parse(document.querySelector('#portal-data')?.textContent||'{}').preview===false; } catch {}
-  if(publicPage){
-    const mountDirectIcon=()=>{
-      const direct=document.getElementById('ynt-whatsapp-float');
-      const fallback=pilotDock.querySelector('.yi-whatsapp-icon:not(#ynt-whatsapp-float)');
-      if(!direct||direct.disabled||!fallback)return false;
-      direct.classList.add('yi-whatsapp','yi-whatsapp-icon');
-      fallback.replaceWith(direct);
-      return true;
-    };
-    if(!mountDirectIcon()){
-      const watch=new MutationObserver(()=>{if(mountDirectIcon())watch.disconnect();});
-      watch.observe(document.body,{childList:true,subtree:true});
-      window.addEventListener('load',()=>setTimeout(()=>watch.disconnect(),5000),{once:true});
-    }
-  }
-}
 // Keep the existing lead validation and persistence. Only personalize the
 // selected CTA and the user-initiated WhatsApp continuation after a saved lead.
 const tableDialog=document.getElementById('contact-dialog');
