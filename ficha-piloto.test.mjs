@@ -23,3 +23,10 @@ test('stock sums positive quantities instead of configurations or total built',(
  assert.doesNotMatch(stockDock([{stock:null}]),/yi-stock-badge/);
  assert.match(stockDock([{stock:0}]),/Consultar estoque/);
 });
+
+test('table request and icon are separate controls and keep the existing contact handler',()=>{
+ const dock=stockDock([{stock:61,unitType:'Apartamento'}]);
+ assert.match(dock,/>Estoque disponível</);
+ assert.match(dock,/<button class="yi-table-cta" type="button" data-contact="" data-contact-intent="table">Receber tabela<\/button>/);
+ assert.match(dock,/<button class="yi-whatsapp yi-whatsapp-icon" type="button" data-contact="" aria-label="Falar no WhatsApp"/);
+});
