@@ -17,7 +17,7 @@ test('stock sums positive quantities instead of configurations or total built',(
  assert.match(stockDock(units),/61 unidades informadas/);
  assert.match(stockNote(units),/56 apartamentos e 5 gardens/);
  assert.match(stockDock(units),/data-contact=""/);
- assert.doesNotMatch(stockDock(units),/wa\.me|<form/);
+ assert.doesNotMatch(stockDock(units),/<form/);
  assert.equal(stockNumbers([{stock:null},{stock:12}]),null);
  assert.equal(stockNumbers([{stock:-1}]),null);
  assert.doesNotMatch(stockDock([{stock:null}]),/yi-stock-badge/);
@@ -28,5 +28,9 @@ test('table request and icon are separate controls and keep the existing contact
  const dock=stockDock([{stock:61,unitType:'Apartamento'}]);
  assert.match(dock,/>Estoque disponível</);
  assert.match(dock,/<button class="yi-table-cta" type="button" data-contact="" data-contact-intent="table">Receber tabela<\/button>/);
- assert.match(dock,/<button class="yi-whatsapp yi-whatsapp-icon" type="button" data-contact="" aria-label="Falar no WhatsApp"/);
+ const icon=/<a class="yi-whatsapp yi-whatsapp-icon"[^>]+>/.exec(dock)?.[0];
+ assert.ok(icon);
+ assert.match(icon,/href="https:\/\/wa\.me\/5511992976368"/);
+ assert.doesNotMatch(icon,/data-contact/);
+ assert.match(icon,/rel="noopener noreferrer"/);
 });
