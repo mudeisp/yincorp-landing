@@ -1,7 +1,7 @@
 (()=>{'use strict';
 const context=document.querySelector('#portal-data');let ctx;try{ctx=JSON.parse(context?.textContent||'{}')}catch{return}
 if(!['development','unit','rental_property','investment-story'].includes(ctx.kind))return;
-const anchor=document.querySelector('#investment-motor-anchor,#essencia,.rental-essence,.property-keyfacts,.property-facts');const initial=document.querySelector('#yincorp-intelligence.ynti-launch');
+const pilot=document.querySelector('#yi-layout-motor-anchor');const anchor=pilot||document.querySelector('#investment-motor-anchor,#essencia,.rental-essence,.property-keyfacts,.property-facts');const initial=document.querySelector('#yincorp-intelligence.ynti-launch');
 if(!anchor&&!initial)return;
 const root=initial||document.createElement('section');root.id='yincorp-intelligence';if(!initial)root.className='ynti';root.setAttribute('aria-label','Outras possibilidades para sua escolha');
 if(!initial)root.innerHTML='<div class="ynti-head"><div><small>✳ YINCORP INTELLIGENCE</small><h2>Enquanto você conhece este imóvel…</h2><p>Conectamos alternativas para ampliar sua perspectiva.</p></div><span class="ynti-live">Preparando sua análise</span></div><div class="ynti-content" hidden></div>';
@@ -12,7 +12,7 @@ const markets=new Set((document.currentScript?.dataset.markets||'').split(','));
 const safePath=p=>{const sale=typeof p==='string'&&/^\/([a-z]{2})\/[a-z0-9-]+\/empreendimento\/[a-z0-9-]+(?:\/tipologia\/[a-f0-9-]{36})?$/.exec(p);return p==='/es/vitoria/investimento-airbnb'||Boolean(sale&&markets.has(sale[1]))||typeof p==='string'&&/^\/alugar\/imovel\/[a-f0-9-]{36}$/.test(p)};
 const path=location.pathname;let payload=null,started=false,paused=false,step=0,elapsed=0,last=0,priority='geral';const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),25000);
-const loading=initial?Promise.resolve().then(()=>{payload=JSON.parse(initial.querySelector('#ynti-launch-data').textContent)}):fetch('/api/intelligence?'+new URLSearchParams({path}),{signal:controller.signal,credentials:'same-origin'}).then(r=>{if(!r.ok)throw Error('unavailable');return r.json()}).then(data=>{if(!data.base||!Array.isArray(data.items))throw Error('invalid');payload=data;return data}).finally(()=>clearTimeout(timeout));loading.catch(()=>{if(!started)root.hidden=true});
+const loading=initial?Promise.resolve().then(()=>{payload=JSON.parse(initial.querySelector('#ynti-launch-data').textContent)}):fetch('/api/intelligence?'+new URLSearchParams({path}),{signal:controller.signal,credentials:'same-origin'}).then(r=>{if(!r.ok)throw Error('unavailable');return r.json()}).then(data=>{if(!data.base||!Array.isArray(data.items))throw Error('invalid');payload=pilot?{...data,items:data.items.filter(i=>i.usage==='residential'&&i.neighborhood===data.base.neighborhood)}:data;return data}).finally(()=>clearTimeout(timeout));loading.catch(()=>{if(!started)root.hidden=true});
 const investment=ctx.kind==='investment-story';if(investment){root.querySelector('h2').textContent='Uma seleção. Diferentes caminhos para investigar.';root.querySelector('.ynti-head p').textContent='Capital, área e prazo se conectam automaticamente; sem formulário ou simulador.';}
 let back;try{back=JSON.parse(sessionStorage.getItem('ynt-intelligence-return')||'null')}catch{}
 if(back&&back.to===path&&safePath(back.from)&&Date.now()-back.at<1800000){const nav=text('nav','', 'ynti-return');nav.setAttribute('aria-label','Sua comparação');nav.append(text('span','Você veio de '+String(back.name||'outro imóvel').slice(0,100)));const a=text('a','Voltar à comparação ↗');a.href=back.from+'#yincorp-intelligence';nav.append(a);const first=document.querySelector('main');first?.prepend(nav)}
@@ -263,7 +263,7 @@ function buildGallery(){
 
 async function start(){if(started)return;started=true;live.textContent='Conectando outras possibilidades…';try{await loading;if(investment){build();requestAnimationFrame(tick)}else buildGallery()}catch{live.textContent='Você pode continuar conhecendo este imóvel';content.hidden=false;content.append(text('p','A comparação está temporariamente indisponível. Explore as configurações e consulte o atendimento.','ynti-note'))}}
 function tick(now){if(last&&!paused&&!document.hidden&&step<5){elapsed+=Math.min(100,now-last);if(elapsed>(step===4?4500:1800)){elapsed=0;step++;render()}}last=now;if(step<5)requestAnimationFrame(tick)}
-const observer=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){start();observer.disconnect()}},{threshold:.15});observer.observe(root);window.addEventListener('scroll',()=>{if(!started&&root.getBoundingClientRect().top<innerHeight*.85){start();observer.disconnect()}},{passive:true});if(initial||location.hash==='#yincorp-intelligence')start();
+const observer=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){start();observer.disconnect()}},{threshold:.15});observer.observe(root);window.addEventListener('scroll',()=>{if(!started&&root.getBoundingClientRect().top<innerHeight*.85){start();observer.disconnect()}},{passive:true});if(pilot||initial||location.hash==='#yincorp-intelligence')start();
 })();
 
 
