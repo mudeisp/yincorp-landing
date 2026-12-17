@@ -3,13 +3,15 @@ import assert from 'node:assert/strict';
 import {fichaPilot,stockNumbers,stockDock,stockNote} from './.portal-shared/ficha-piloto.js';
 const autoral='/sp/sao-paulo/empreendimento/autoral-moema-residencial--orulo-47533';
 const arborea='/sp/sao-paulo/empreendimento/arborea-itaim--orulo-18922';
-test('Autoral is the only public pilot; Arbórea stays in a preview environment',()=>{
- assert.equal(fichaPilot(autoral,'development',false,'production'),true);
- assert.equal(fichaPilot(arborea,'development',false,'production'),false);
- assert.equal(fichaPilot(arborea,'development',true,'production'),false);
- assert.equal(fichaPilot(arborea,'development',true,'preview'),true);
- assert.equal(fichaPilot(autoral,'unit',false,'production'),false);
- assert.equal(fichaPilot('/sp/sao-paulo/empreendimento/outra-ficha','development',false,'production'),false);
+test('the public pilot is limited to Autoral, Arbórea and Emiie residential listings',()=>{
+ const emiie='/sp/sao-paulo/empreendimento/emiie-residencial--orulo-66293';
+ for(const path of [autoral,arborea,emiie]){
+  assert.equal(fichaPilot(path,'development'),true);
+  assert.equal(fichaPilot(path,'unit'),false);
+  assert.equal(fichaPilot(path+'/tipologia/fixture','development'),false);
+ }
+ assert.equal(fichaPilot('/sp/sao-paulo/empreendimento/emiie-studios--orulo-66331','development'),false);
+ assert.equal(fichaPilot('/sp/sao-paulo/empreendimento/outra-ficha','development'),false);
 });
 test('stock sums positive quantities instead of configurations or total built',()=>{
  const units=[{stock:56,unitType:'Apartamento'},{stock:3,unitType:'Garden'},{stock:1,unitType:'Garden'},{stock:1,unitType:'Garden'}];
